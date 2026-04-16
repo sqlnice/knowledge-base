@@ -11,10 +11,14 @@
             "id": "4fdc1e46b7ceeac5",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "关系图谱"
+              "type": "split-diff-view",
+              "state": {
+                "aFile": "outputs/harness-在EFC项目中的实践-2026-04-09.md",
+                "bFile": "outputs/harness-在EFC项目中的实践-2026-04-09.md",
+                "aRef": ""
+              },
+              "icon": "diff",
+              "title": "Diff: harness-在EFC项目中的实践-2026-04-09  (Working Tree)"
             }
           }
         ]
@@ -180,7 +184,7 @@
             }
           }
         ],
-        "currentTab": 5
+        "currentTab": 6
       }
     ],
     "direction": "horizontal",

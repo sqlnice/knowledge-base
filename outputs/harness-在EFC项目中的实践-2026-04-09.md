@@ -1,6 +1,6 @@
 # Harness 在 EFC 项目中的实践：从理论到落地的探索记录
 
-**日期：** 2026-04-09（2026-04-10 追加第八~九阶段；2026-04-11 追加第十~十三阶段；2026-04-12 追加第十四阶段；2026-04-13 追加第十五阶段；2026-04-14 追加第十六阶段；2026-04-16 追加第十七阶段：Sass 工具链统一升级 + SCSS 语法现代化）
+**日期：** 2026-04-09（2026-04-10 追加第八~九阶段；2026-04-11 追加第十~十三阶段；2026-04-12 追加第十四阶段；2026-04-13 追加第十五阶段；2026-04-14 追加第十六阶段；2026-04-16 追加第十七~十八阶段：Sass 工具链升级 + 代码格式化统一）
 **项目：** EFC 云管理平台（qiankun 微前端架构）
 **试点子应用：** sms-web（系统管理与平台门户）/ cmp-web（第二份端到端完成的参考实现，2026-04-11）
 
@@ -12,7 +12,7 @@
 
 同一天，我们决定不再停留在理论层面——直接在 EFC 项目的 sms-web 子应用上实施完整的 Harness 工程化改造。本文记录这次从理论到落地的完整过程：遇到了什么问题、做了哪些妥协、最终形成了怎样的工程模式。
 
-> **版本说明**：本文初版完成于 2026-04-09，记录了第一~第七阶段。4/10 追加第八~九阶段。4/11 追加第十~十三阶段。4/12 追加第十四阶段（skill 大瘦身 + 协议精化）。4/13 追加第十五阶段（PreToolUse 三层防护模型）。4/14 追加第十六阶段：基建配置统一（babel/prettier/tsconfig/alias）、Vite 开发环境可用性修复（Sass 警告静默、webpack 冲突、路由错误、WebSocket proxy）、scr-web/main-web/form-web 轻量 harness、工程差距分析。4/16 追加第十七阶段：Sass 工具链统一升级（sass@^1.83.0 + sass-loader@^10.4.1）、vue.config.js `prependData` → `additionalData` 适配、SCSS 语法现代化（`@use` → `@import`、`>>>` → `::v-deep`/`:deep()`）、silenceDeprecations 统一补齐、main-web commitlint。当前版本反映到 2026-04-16 第十七阶段的最新状态。
+> **版本说明**：本文初版完成于 2026-04-09，记录了第一~第七阶段。4/10 追加第八~九阶段。4/11 追加第十~十三阶段。4/12 追加第十四阶段（skill 大瘦身 + 协议精化）。4/13 追加第十五阶段（PreToolUse 三层防护模型）。4/14 追加第十六阶段：基建配置统一（babel/prettier/tsconfig/alias）、Vite 开发环境可用性修复（Sass 警告静默、webpack 冲突、路由错误、WebSocket proxy）、scr-web/main-web/form-web 轻量 harness、工程差距分析。4/16 追加第十七阶段：Sass 工具链统一升级（sass@^1.83.0 + sass-loader@^10.4.1）、vue.config.js `prependData` → `additionalData` 适配、SCSS 语法现代化（`@use` → `@import`、`>>>` → `::v-deep`/`:deep()`）、silenceDeprecations 统一补齐、main-web commitlint。4/16 同日追加第十八阶段：基于健康检查理论的代码格式化统一（prettier printWidth 300→120、ESLint indent 关闭、全量格式化 + 级联修复）。当前版本反映到 2026-04-16 第十八阶段的最新状态。
 
 ---
 
@@ -1380,6 +1380,60 @@ main-web 新增 commitlint 配置，与 6 个共享子应用的 commit 规范对
 
 升级 Sass 的意义不仅是消除警告：`sass@^1.83.0` 是为未来迁移到 Sass module system（`@use` / `@forward`）做准备的必要前置。当前阶段选择保留 `@import` + `silenceDeprecations` 是务实的——Element UI / cmp-element 等三方组件短期内不会迁移到 `@use`，强行迁移会引入大量 breaking change。
 
+### 第十八阶段：代码格式化统一 + 健康检查实践（4/16 追加）
+
+基于 `ai-project-health-checks-2026-04-16.md` 的健康检查理论——"可机械验证 > 散文指南"、"Hooks 是基本盘"——对全部 9 个子应用执行了一次代码格式化统一。这是将健康检查理论直接落地为工程动作的第一次实践。
+
+#### 18.1 Prettier 配置统一
+
+全部 9 个子应用（sms/cmp/cms/cop/cos/csc/scr/main/form-web）统一执行：
+
+| 变更项 | 旧值 | 新值 | 原因 |
+|--------|------|------|------|
+| `.prettierrc` printWidth | 300 | **120** | printWidth: 300 等于"不换行"，失去了格式化意义。120 是行业标准阈值 |
+| ESLint `indent` 规则 | `['error', 2]` | **`'off'`** | 格式化交给 Prettier 统一处理，ESLint 只管逻辑——避免两者冲突 |
+| ESLint `@typescript-eslint/indent` | `['error', 2]` | **`'off'`** | 同上 |
+| `.prettierignore` | 不存在 | **新增** | 排除 `node_modules` / `pnpm-lock.yaml` / `dist` / 构建产物 |
+
+配置变更后，对全部 9 个子应用执行 `prettier --write` 全量格式化（commit 消息：`style: 统一 prettier 格式化（printWidth: 120）`）。
+
+#### 18.2 格式化后的级联修复
+
+全量格式化触发了一系列级联问题，逐一修复：
+
+| 问题 | 子应用 | 修复方式 |
+|------|--------|---------|
+| `eslint-disable-next-line` 注释与被禁用的代码行被 prettier 折叠到不同行，导致注释失效 | cms-web / cos-web | 重新对齐注释位置 |
+| Vue 2 多行 `:class` 属性被 prettier 拆行后，`vue-template-compiler` 编译错误 | cmp-web | 合并为单行 |
+| `brace-style` ESLint 规则与 prettier 输出冲突 | cos-web | 调整冲突点 |
+
+这些问题体现了**格式化不是纯粹的文本操作**——Vue 2 的模板编译器和 ESLint 的行级注释都对代码的物理行布局有隐含依赖。
+
+#### 18.3 csc-web 补增 husky hook
+
+csc-web 此前在第十四阶段的 harness 升级中配置了 pre-commit 脚本，但 husky hook 注册缺失。本阶段补增 `feat: 增加 husky hook`，使 csc-web 的 pre-commit 链（lint-staged + tsc + vitest）真正生效。
+
+#### 18.4 健康检查理论与 EFC 实践的对照
+
+`ai-project-health-checks-2026-04-16.md` 提出了三层健康检查架构（代码级 → 流程级 → 系统级）。EFC 当前状态对照：
+
+| 理论层次 | 理论内容 | EFC 当前覆盖 |
+|---------|---------|-------------|
+| **代码级** | Sensors + Hooks + Back-pressure | ✅ tsc/eslint PostToolUse hook + PreToolUse guard + pre-commit 三道关卡 + prettier 格式化 |
+| **代码级** | 成功静默，失败只报错误 | ✅ hook 只输出错误行，成功无输出 |
+| **代码级** | Hooks > Rules（长对话衰减） | ✅ settings.json hooks 强制执行，CLAUDE.md 作为指南层 |
+| **流程级** | Build-Verify 四步流程 | ✅ pre-commit（lint + tsc + test）覆盖；完整 build 验证为可选项 |
+| **流程级** | Loop 检测 | ❌ 未实施（当前无明显需求） |
+| **流程级** | 六阶段 CI/CD | ⚠️ pre-commit 是主力门禁，CI 层面按需补充 |
+| **系统级** | 三轮 AI 代码审查 | ❌ 未实施 |
+| **系统级** | 自愈反馈循环 | ❌ 超出当前项目阶段 |
+
+#### 18.5 阶段定位
+
+第十八阶段是**代码质量基线的最后一块拼图**。此前阶段依次覆盖了类型系统（TS 迁移 + zero-any）、测试覆盖（vitest）、构建工具链（Vite + Sass）、共享层一致性（drift + 同步协议）。本阶段补上了**格式化一致性**——最容易被忽视但对 diff 可读性影响最大的维度。
+
+printWidth: 300 → 120 的改动量很大（全量 prettier 重格式化），但这是一次性成本。此后每次 commit 的 prettier + lint-staged 会自动保持格式一致，不再产生"纯格式化 diff 噪音"。
+
 ---
 
 ## 三、最终成果
@@ -1615,6 +1669,7 @@ efc-harness    → 编排 skill，诊断 + 生成提示词，引用上述原子 
 - [guard-generated-types.sh](/Users/sqlnice/Downloads/Bocloud/EFC/.claude/scripts/guard-generated-types.sh) — 第十五阶段新增，拦截对 *.generated.d.ts 的直接编辑
 - [guard-infra-config.sh](/Users/sqlnice/Downloads/Bocloud/EFC/.claude/scripts/guard-infra-config.sh) — 第十五阶段新增，拦截对基建配置文件的单独编辑
 - [docs/harness-gap-analysis.md](/Users/sqlnice/Downloads/Bocloud/EFC/docs/harness-gap-analysis.md) — 第十六阶段新增，基于六大配置面理论的系统性差距分析
+- [ai-project-health-checks-2026-04-16.md](/Users/sqlnice/Downloads/knowledge-base/outputs/ai-project-health-checks-2026-04-16.md) — 第十八阶段参考，三层健康检查架构理论
 - [.claude/rules/](/Users/sqlnice/Downloads/Bocloud/EFC/.claude/rules/) — paths-scoped rules（api-rules / store-rules 等）
 - ~~cmp-web-index.md~~ — 第十二阶段新增，第十四阶段删除（内容拆入 references/ 后随改造产物一起清理）
 - ~~efc-upgrade skill~~ — 第十四阶段合并进 efc-harness，目录删除
@@ -1624,4 +1679,4 @@ efc-harness    → 编排 skill，诊断 + 生成提示词，引用上述原子 
 
 **作者**：人 + Claude Opus 4.6
 **工具**：Claude Code（VSCode Extension）
-**耗时**：约 7 个工作日（2026-04-08 ~ 2026-04-16。4/12 第十四阶段收官；4/13 第十五阶段三层防护模型；4/14 第十六阶段基建统一 + Vite 可用性 + 全 9 子应用覆盖；4/16 第十七阶段 Sass 工具链升级 + SCSS 语法现代化）
+**耗时**：约 7 个工作日（2026-04-08 ~ 2026-04-16。4/12 第十四阶段收官；4/13 第十五阶段三层防护模型；4/14 第十六阶段基建统一 + Vite 可用性 + 全 9 子应用覆盖；4/16 第十七阶段 Sass 工具链升级 + 第十八阶段代码格式化统一）
