@@ -4,17 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "0c84794adda86750",
+        "id": "8da84919a15edee5",
         "type": "tabs",
         "children": [
           {
-            "id": "bd2832e7428e12f7",
+            "id": "4fdc1e46b7ceeac5",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "关系图谱"
+              "type": "markdown",
+              "state": {
+                "file": "outputs/harness-在EFC项目中的实践-2026-04-09.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "harness-在EFC项目中的实践-2026-04-09"
             }
           }
         ]
@@ -199,8 +203,12 @@
       "icloud-contacts:Update Contacts": false
     }
   },
-  "active": "eabdf5c9d0da1ef3",
+  "active": "41153f2289b1e8b4",
   "lastOpenFiles": [
+    "outputs/ai-project-health-checks-2026-04-16.md",
+    "outputs/wiki-health-check-2026-04-09.md",
+    "outputs/harness-在前端项目中的增强应用-2026-04-08.md",
+    "wiki/claude-code-architecture.md",
     "CLAUDE.md",
     "wiki/externalization-framework.md",
     "wiki/anatomy-of-agent-harness.md",
@@ -213,7 +221,6 @@
     "raw/The Anatomy of an Agent Harness.md",
     "outputs/harness-在EFC项目中的实践-2026-04-09.md",
     "wiki/harness-frontend-patterns.md",
-    "outputs/harness-在前端项目中的增强应用-2026-04-08.md",
     "wiki/long-running-agent-state.md",
     "harness-frontend-patterns.md",
     "wiki/log.md",
@@ -224,10 +231,7 @@
     "wiki/context-engineering.md",
     "outputs/wiki-lint-2026-04-13.md",
     "wiki/self-evolving-agent-case-study.md",
-    "wiki/harness-engineering-principles.md",
     "raw/yoyo-harness-introspection/image_1.jpg",
-    "raw/yoyo-harness-introspection/README.md",
-    "raw/hylarucoder-harness-engineering-principles.md",
     "raw/yoyo-harness-introspection/image_5.jpg",
     "raw/yoyo-harness-introspection/image_4.png",
     "raw/yoyo-harness-introspection/image_3.jpg",

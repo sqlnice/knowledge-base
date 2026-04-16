@@ -4,8 +4,8 @@
   "title": "Add health checks to AI projects",
   "titleGenerationStatus": "success",
   "createdAt": 1776073796808,
-  "updatedAt": 1776320937386,
-  "lastResponseAt": 1776320937386,
+  "updatedAt": 1776324138910,
+  "lastResponseAt": 1776324138910,
   "sessionId": "e8283a1b-d1ac-4bf1-89db-2359c106c597",
   "providerState": {
     "providerSessionId": "e8283a1b-d1ac-4bf1-89db-2359c106c597"
@@ -13,12 +13,12 @@
   "currentNote": "CLAUDE.md",
   "usage": {
     "model": "sonnet",
-    "inputTokens": 5604,
-    "cacheCreationInputTokens": 5790,
-    "cacheReadInputTokens": 54561,
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 604,
+    "cacheReadInputTokens": 90187,
     "contextWindow": 200000,
-    "contextTokens": 65955,
-    "percentage": 33,
+    "contextTokens": 90792,
+    "percentage": 45,
     "contextWindowIsAuthoritative": true
   }
 }

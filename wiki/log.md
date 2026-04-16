@@ -501,6 +501,20 @@ URL：https://maxlv.net/blog/porting-mihomo-to-rust-with-claude/
 - **10 对缺失双向链接**：含 claude-code-worktree↔codex-team-practices、effective-cursor↔progressive-disclosure（反向缺失）、mcp↔context-engineering 等
 - **1 个孤立条目**：`claude-code-worktree`（无其他文章通过 wikilink 链接到它，建议在 harness-engineering / agent-first-engineering / multi-agent-patterns / context-engineering 中补充入链）
 
+## [2026-04-16] query | AI 编程项目如何增加健康检查
+
+问题：AI 编程的项目如何增加健康检查？
+产出：`outputs/ai-project-health-checks-2026-04-16.md`
+
+核心来源：[[harness-engineering]]、[[skill-issue-harness-engineering]]、[[improving-deep-agents-with-harness]]、[[harness-engineering-principles]]、[[anatomy-of-agent-harness]]、[[agent-first-engineering]]、[[feedback-flywheel]]
+
+主要结论：
+- 健康检查分三层：代码级（Sensors+Hooks+Back-pressure）/ 流程级（Build-Verify+CI/CD）/ 系统级（自愈反馈循环）
+- Hook 比 Rule 更可靠（Rule 在长对话中衰减）；成功静默、失败只报错是 Back-pressure 铁律
+- CREAO 自愈反馈循环是目前最完整的生产级健康检查形态（UTC 9:00 自动检查→分诊→工单→修复→验证→关闭）
+- Boris Cherny 原则：给模型验证自己工作的方式，质量提升 2-3x
+- AI-First 健康检查有五个基础前提，缺一则退化为口号
+
 ## [2026-04-16] ingest | The Anatomy of an Agent Harness (@akshay_pachaar, X.com, 2026-04-06)
 
 来源：`raw/The Anatomy of an Agent Harness.md`
