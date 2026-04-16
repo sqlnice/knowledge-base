@@ -1,0 +1,24 @@
+{
+  "id": "conv-1776320487970-uqbvr8i1m",
+  "providerId": "claude",
+  "title": "Initialize knowledge base and push to GitHub",
+  "titleGenerationStatus": "success",
+  "createdAt": 1776320487971,
+  "updatedAt": 1776320536251,
+  "lastResponseAt": 1776320536251,
+  "sessionId": "0930e7ad-ba7e-4763-a582-80b2696f0a0e",
+  "providerState": {
+    "providerSessionId": "0930e7ad-ba7e-4763-a582-80b2696f0a0e"
+  },
+  "currentNote": "CLAUDE.md",
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 163,
+    "cacheReadInputTokens": 26396,
+    "contextWindow": 200000,
+    "contextTokens": 26560,
+    "percentage": 13,
+    "contextWindowIsAuthoritative": true
+  }
+}

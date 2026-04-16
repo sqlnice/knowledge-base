@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cat >> ~/.zshrc << 'EOF'\n\n# Chrome with remote debugging \\(for agent-browser --auto-connect\\)\n# Usage: chrome-debug  →  then use: agent-browser --auto-connect state save ./auth.json\nalias chrome-debug='\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --remote-debugging-port=9222 --no-first-run 2>/dev/null &'\nEOF\necho \"✓ alias added to ~/.zshrc\")",
+      "Edit(~/.claude/skills/fetch-webpage/**)"
+    ]
+  }
+}

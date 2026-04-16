@@ -1,0 +1,244 @@
+{
+  "main": {
+    "id": "4c8befce49651abe",
+    "type": "split",
+    "children": [
+      {
+        "id": "0c84794adda86750",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "bd2832e7428e12f7",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "CLAUDE.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "CLAUDE"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "59f4f282a80369fd",
+    "type": "split",
+    "children": [
+      {
+        "id": "7495e8dae19baa8b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "41153f2289b1e8b4",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": true
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "521abdd484c3b8e7",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "tag:#001（修订版",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "ffcc81c7d9c9459e",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 399
+  },
+  "right": {
+    "id": "ce938e286c356fc2",
+    "type": "split",
+    "children": [
+      {
+        "id": "d4508d49002c6ca0",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "b5ce7fcc401ea458",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "反向链接"
+            }
+          },
+          {
+            "id": "e3ed11f106a06158",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "wiki/agent-architecture.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "agent-architecture 的出链列表"
+            }
+          },
+          {
+            "id": "5289f9c77cd9c1e5",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "7306488680975d17",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "516c82150dc5b20a",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "大纲"
+            }
+          },
+          {
+            "id": "eabdf5c9d0da1ef3",
+            "type": "leaf",
+            "state": {
+              "type": "claudian-view",
+              "state": {},
+              "icon": "bot",
+              "title": "Claudian"
+            }
+          }
+        ],
+        "currentTab": 5
+      }
+    ],
+    "direction": "horizontal",
+    "width": 670
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false,
+      "claudian:Open Claudian": false,
+      "icloud-contacts:Update Contacts": false
+    }
+  },
+  "active": "eabdf5c9d0da1ef3",
+  "lastOpenFiles": [
+    "wiki/externalization-framework.md",
+    "wiki/anatomy-of-agent-harness.md",
+    "wiki/agent-team-case-study.md",
+    "raw/用 Claude Code 将三万行 Go 项目移植到 Rust：Agent Team 实践与 Harness 效率优化.md",
+    "raw/Externalization in LLM Agents A Unified Review of Memory, Skills, Protocols and Harness Engineering.md",
+    "raw/learn-claude-codeREADME.md at main.md",
+    "CLAUDE.md",
+    "raw/为什么你的\"AI 优先\"战略可能大错特错？.md",
+    "raw/Why Your “AI-First” Strategy Is Probably Wrong.md",
+    "raw/The Anatomy of an Agent Harness.md",
+    "outputs/harness-在EFC项目中的实践-2026-04-09.md",
+    "wiki/harness-frontend-patterns.md",
+    "outputs/harness-在前端项目中的增强应用-2026-04-08.md",
+    "wiki/long-running-agent-state.md",
+    "harness-frontend-patterns.md",
+    "wiki/log.md",
+    "wiki/agent-security.md",
+    "wiki/soul-skill-architecture.md",
+    "wiki/observability.md",
+    "wiki/memory-system.md",
+    "wiki/context-engineering.md",
+    "outputs/wiki-lint-2026-04-13.md",
+    "wiki/self-evolving-agent-case-study.md",
+    "wiki/harness-engineering-principles.md",
+    "raw/yoyo-harness-introspection/image_1.jpg",
+    "raw/yoyo-harness-introspection/README.md",
+    "raw/hylarucoder-harness-engineering-principles.md",
+    "raw/yoyo-harness-introspection/image_5.jpg",
+    "raw/yoyo-harness-introspection/image_4.png",
+    "raw/yoyo-harness-introspection/image_3.jpg",
+    "raw/yoyo-harness-introspection/image_2.jpg",
+    "raw/yoyo-harness-introspection",
+    "raw/xhs-worktree-11.jpg",
+    "raw/harness-engineering/hylarucoder-deep-reading-table.jpg",
+    "raw/xhs-worktree-01.jpg",
+    "raw/xhs-worktree-02.jpg",
+    "raw/xhs-worktree-23.jpg",
+    "Users/sqlnice/Downloads/Bocloud/EFC",
+    "Users/sqlnice/Downloads/Bocloud",
+    "Users/sqlnice/Downloads",
+    "Users/sqlnice",
+    "Users",
+    "raw/harness-engineering",
+    "未命名.base",
+    "Clippings",
+    "未命名 1.base"
+  ]
+}

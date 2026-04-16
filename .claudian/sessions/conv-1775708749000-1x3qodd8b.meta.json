@@ -1,0 +1,24 @@
+{
+  "id": "conv-1775708749000-1x3qodd8b",
+  "providerId": "claude",
+  "title": "Check for related wiki article",
+  "titleGenerationStatus": "success",
+  "createdAt": 1775708749001,
+  "updatedAt": 1775709240708,
+  "lastResponseAt": 1775709187190,
+  "sessionId": "4c610c41-1221-4194-87bf-0eaa48f07c08",
+  "providerState": {
+    "providerSessionId": "4c610c41-1221-4194-87bf-0eaa48f07c08"
+  },
+  "currentNote": "CLAUDE.md",
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 367,
+    "cacheReadInputTokens": 40005,
+    "contextWindow": 200000,
+    "contextTokens": 40373,
+    "percentage": 20,
+    "contextWindowIsAuthoritative": true
+  }
+}

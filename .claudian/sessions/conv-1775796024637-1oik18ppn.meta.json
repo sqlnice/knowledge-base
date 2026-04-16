@@ -1,0 +1,24 @@
+{
+  "id": "conv-1775796024637-1oik18ppn",
+  "providerId": "claude",
+  "title": "摄入 effective-cursor 编程实践指南",
+  "titleGenerationStatus": "success",
+  "createdAt": 1775796024638,
+  "updatedAt": 1775802079151,
+  "lastResponseAt": 1775796368355,
+  "sessionId": "37394eb2-33e3-4471-807b-5d45710651ea",
+  "providerState": {
+    "providerSessionId": "37394eb2-33e3-4471-807b-5d45710651ea"
+  },
+  "currentNote": "raw/构建 Claude Code 的经验：我们如何使用 Skills.md",
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 8245,
+    "cacheReadInputTokens": 32684,
+    "contextWindow": 200000,
+    "contextTokens": 40930,
+    "percentage": 20,
+    "contextWindowIsAuthoritative": true
+  }
+}

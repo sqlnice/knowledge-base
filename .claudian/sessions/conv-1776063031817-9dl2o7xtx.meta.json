@@ -1,0 +1,24 @@
+{
+  "id": "conv-1776063031817-9dl2o7xtx",
+  "providerId": "claude",
+  "title": "Ingest raw sources into wiki",
+  "titleGenerationStatus": "success",
+  "createdAt": 1776063031818,
+  "updatedAt": 1776063880352,
+  "lastResponseAt": 1776063450660,
+  "sessionId": "5ea454f4-4d7f-4c5d-b16f-d6a2b62d87d5",
+  "providerState": {
+    "providerSessionId": "5ea454f4-4d7f-4c5d-b16f-d6a2b62d87d5"
+  },
+  "currentNote": "CLAUDE.md",
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 1150,
+    "cacheReadInputTokens": 74669,
+    "contextWindow": 200000,
+    "contextTokens": 75820,
+    "percentage": 38,
+    "contextWindowIsAuthoritative": true
+  }
+}

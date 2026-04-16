@@ -1,0 +1,23 @@
+{
+  "id": "conv-1776059427927-bc1sdp0bc",
+  "providerId": "claude",
+  "title": "Establish Chrome communication",
+  "titleGenerationStatus": "success",
+  "createdAt": 1776059427928,
+  "updatedAt": 1776059476456,
+  "lastResponseAt": 1776059443100,
+  "sessionId": "43ce9343-89ae-4f16-b35e-4b9552ee35f2",
+  "providerState": {
+    "providerSessionId": "43ce9343-89ae-4f16-b35e-4b9552ee35f2"
+  },
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 3,
+    "cacheCreationInputTokens": 6409,
+    "cacheReadInputTokens": 10279,
+    "contextWindow": 200000,
+    "contextTokens": 16691,
+    "percentage": 8,
+    "contextWindowIsAuthoritative": true
+  }
+}

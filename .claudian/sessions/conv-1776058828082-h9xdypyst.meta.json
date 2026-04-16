@@ -1,0 +1,23 @@
+{
+  "id": "conv-1776058828082-h9xdypyst",
+  "providerId": "claude",
+  "title": "分享腾讯Harness工程实践观点",
+  "titleGenerationStatus": "success",
+  "createdAt": 1776058828082,
+  "updatedAt": 1776059477081,
+  "lastResponseAt": 1776059416594,
+  "sessionId": "a9a6e4d4-a4e4-41fc-952d-6ed2cf381fe3",
+  "providerState": {
+    "providerSessionId": "a9a6e4d4-a4e4-41fc-952d-6ed2cf381fe3"
+  },
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 2095,
+    "cacheReadInputTokens": 62491,
+    "contextWindow": 200000,
+    "contextTokens": 64587,
+    "percentage": 32,
+    "contextWindowIsAuthoritative": true
+  }
+}

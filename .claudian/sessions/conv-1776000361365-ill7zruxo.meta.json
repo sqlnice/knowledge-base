@@ -1,0 +1,23 @@
+{
+  "id": "conv-1776000361365-ill7zruxo",
+  "providerId": "claude",
+  "title": "I need clarification: What would you like to do...",
+  "titleGenerationStatus": "success",
+  "createdAt": 1776000361372,
+  "updatedAt": 1776044143509,
+  "lastResponseAt": 1776000590580,
+  "sessionId": "3dcde4de-d2ad-4a51-8827-eda16776e44f",
+  "providerState": {
+    "providerSessionId": "3dcde4de-d2ad-4a51-8827-eda16776e44f"
+  },
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 100,
+    "cacheReadInputTokens": 19354,
+    "contextWindow": 200000,
+    "contextTokens": 19455,
+    "percentage": 10,
+    "contextWindowIsAuthoritative": true
+  }
+}

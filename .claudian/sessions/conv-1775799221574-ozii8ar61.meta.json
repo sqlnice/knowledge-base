@@ -1,0 +1,24 @@
+{
+  "id": "conv-1775799221574-ozii8ar61",
+  "providerId": "claude",
+  "title": "Ingest sources into knowledge wiki",
+  "titleGenerationStatus": "success",
+  "createdAt": 1775799221575,
+  "updatedAt": 1775802079518,
+  "lastResponseAt": 1775799926898,
+  "sessionId": "5e88fa9c-ccaa-4909-a68e-2dde5c0bdec8",
+  "providerState": {
+    "providerSessionId": "5e88fa9c-ccaa-4909-a68e-2dde5c0bdec8"
+  },
+  "currentNote": "CLAUDE.md",
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 1638,
+    "cacheReadInputTokens": 141902,
+    "contextWindow": 200000,
+    "contextTokens": 143541,
+    "percentage": 72,
+    "contextWindowIsAuthoritative": true
+  }
+}

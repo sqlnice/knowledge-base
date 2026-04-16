@@ -1,0 +1,23 @@
+{
+  "id": "conv-1776061649195-zfun9vs4r",
+  "providerId": "claude",
+  "title": "Organize raw image assets",
+  "titleGenerationStatus": "success",
+  "createdAt": 1776061649195,
+  "updatedAt": 1776062075301,
+  "lastResponseAt": 1776062060429,
+  "sessionId": "f5996e61-8965-474f-9215-075f31afa74a",
+  "providerState": {
+    "providerSessionId": "f5996e61-8965-474f-9215-075f31afa74a"
+  },
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 429,
+    "cacheReadInputTokens": 91656,
+    "contextWindow": 200000,
+    "contextTokens": 92086,
+    "percentage": 46,
+    "contextWindowIsAuthoritative": true
+  }
+}

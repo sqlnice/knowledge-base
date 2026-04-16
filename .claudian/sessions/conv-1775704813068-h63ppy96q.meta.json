@@ -1,0 +1,24 @@
+{
+  "id": "conv-1775704813068-h63ppy96q",
+  "providerId": "claude",
+  "title": "Rewrite harness frontend enhancement article",
+  "titleGenerationStatus": "success",
+  "createdAt": 1775704813068,
+  "updatedAt": 1775707935349,
+  "lastResponseAt": 1775705151042,
+  "sessionId": "a2d57514-7ccf-4738-a799-5e4c8e56e1ee",
+  "providerState": {
+    "providerSessionId": "a2d57514-7ccf-4738-a799-5e4c8e56e1ee"
+  },
+  "currentNote": "CLAUDE.md",
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 1851,
+    "cacheReadInputTokens": 59878,
+    "contextWindow": 200000,
+    "contextTokens": 61730,
+    "percentage": 31,
+    "contextWindowIsAuthoritative": true
+  }
+}

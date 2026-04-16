@@ -1,0 +1,24 @@
+{
+  "id": "conv-1775707996084-fqx7c8hqy",
+  "providerId": "claude",
+  "title": "Ingest Harness Engineering article",
+  "titleGenerationStatus": "success",
+  "createdAt": 1775707996084,
+  "updatedAt": 1775709177389,
+  "lastResponseAt": 1775708500833,
+  "sessionId": "de2dce11-2f08-44bb-9ae1-73676c43a16d",
+  "providerState": {
+    "providerSessionId": "de2dce11-2f08-44bb-9ae1-73676c43a16d"
+  },
+  "currentNote": "CLAUDE.md",
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 559,
+    "cacheReadInputTokens": 65843,
+    "contextWindow": 200000,
+    "contextTokens": 66403,
+    "percentage": 33,
+    "contextWindowIsAuthoritative": true
+  }
+}

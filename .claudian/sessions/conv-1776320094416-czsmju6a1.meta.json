@@ -1,0 +1,24 @@
+{
+  "id": "conv-1776320094416-czsmju6a1",
+  "providerId": "claude",
+  "title": "Audit CLAUDE.md against external guidelines",
+  "titleGenerationStatus": "success",
+  "createdAt": 1776320094416,
+  "updatedAt": 1776320422736,
+  "lastResponseAt": 1776320272059,
+  "sessionId": "f2fa2627-23d6-40bd-922e-90512e0486df",
+  "providerState": {
+    "providerSessionId": "f2fa2627-23d6-40bd-922e-90512e0486df"
+  },
+  "currentNote": "CLAUDE.md",
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 2753,
+    "cacheReadInputTokens": 28954,
+    "contextWindow": 200000,
+    "contextTokens": 31708,
+    "percentage": 16,
+    "contextWindowIsAuthoritative": true
+  }
+}

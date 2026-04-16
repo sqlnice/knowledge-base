@@ -1,0 +1,24 @@
+{
+  "id": "conv-1775704221628-z1jory32d",
+  "providerId": "claude",
+  "title": "Ingest new sources into knowledge base",
+  "titleGenerationStatus": "success",
+  "createdAt": 1775704221628,
+  "updatedAt": 1775704782813,
+  "lastResponseAt": 1775704614872,
+  "sessionId": "3d8b72fc-5402-46fb-95cf-a03879183396",
+  "providerState": {
+    "providerSessionId": "3d8b72fc-5402-46fb-95cf-a03879183396"
+  },
+  "currentNote": "CLAUDE.md",
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 596,
+    "cacheReadInputTokens": 52813,
+    "contextWindow": 200000,
+    "contextTokens": 53410,
+    "percentage": 27,
+    "contextWindowIsAuthoritative": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "conv-1775709167592-szxx7e9k6",
+  "providerId": "claude",
+  "title": "Explain Harness observability",
+  "titleGenerationStatus": "success",
+  "createdAt": 1775709167592,
+  "updatedAt": 1775795950083,
+  "lastResponseAt": 1775709299517,
+  "sessionId": "1ae6a51a-2ddd-4f4f-9614-5d6193177c3f",
+  "providerState": {
+    "providerSessionId": "1ae6a51a-2ddd-4f4f-9614-5d6193177c3f"
+  },
+  "currentNote": "CLAUDE.md",
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 3660,
+    "cacheCreationInputTokens": 10185,
+    "cacheReadInputTokens": 18122,
+    "contextWindow": 200000,
+    "contextTokens": 31967,
+    "percentage": 16,
+    "contextWindowIsAuthoritative": true
+  }
+}

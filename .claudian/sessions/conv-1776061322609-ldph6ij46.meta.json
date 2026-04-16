@@ -1,0 +1,23 @@
+{
+  "id": "conv-1776061322609-ldph6ij46",
+  "providerId": "claude",
+  "title": "I don't have the ability to access external URL...",
+  "titleGenerationStatus": "success",
+  "createdAt": 1776061322609,
+  "updatedAt": 1776061584484,
+  "lastResponseAt": 1776061544469,
+  "sessionId": "fff486eb-06ee-4f39-ac85-1318a05059d7",
+  "providerState": {
+    "providerSessionId": "fff486eb-06ee-4f39-ac85-1318a05059d7"
+  },
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 4368,
+    "cacheReadInputTokens": 40069,
+    "contextWindow": 200000,
+    "contextTokens": 44438,
+    "percentage": 22,
+    "contextWindowIsAuthoritative": true
+  }
+}

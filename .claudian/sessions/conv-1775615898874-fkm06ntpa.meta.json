@@ -1,0 +1,23 @@
+{
+  "id": "conv-1775615898874-fkm06ntpa",
+  "providerId": "claude",
+  "title": "hi",
+  "titleGenerationStatus": "failed",
+  "createdAt": 1775615898884,
+  "updatedAt": 1775703479435,
+  "lastResponseAt": 1775638630547,
+  "sessionId": "80118d5c-d344-4d61-958a-940a77f616df",
+  "providerState": {
+    "providerSessionId": "80118d5c-d344-4d61-958a-940a77f616df"
+  },
+  "usage": {
+    "model": "haiku",
+    "inputTokens": 8,
+    "cacheCreationInputTokens": 1252,
+    "cacheReadInputTokens": 68086,
+    "contextWindow": 200000,
+    "contextTokens": 69346,
+    "percentage": 35,
+    "contextWindowIsAuthoritative": true
+  }
+}

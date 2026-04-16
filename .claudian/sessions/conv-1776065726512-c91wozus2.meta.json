@@ -1,0 +1,24 @@
+{
+  "id": "conv-1776065726512-c91wozus2",
+  "providerId": "claude",
+  "title": "Update Harness frontend enhancement report",
+  "titleGenerationStatus": "success",
+  "createdAt": 1776065726516,
+  "updatedAt": 1776069952365,
+  "lastResponseAt": 1776066161431,
+  "sessionId": "7dbad5e2-8278-41c0-8703-657baad0359f",
+  "providerState": {
+    "providerSessionId": "7dbad5e2-8278-41c0-8703-657baad0359f"
+  },
+  "currentNote": "CLAUDE.md",
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 870,
+    "cacheReadInputTokens": 105970,
+    "contextWindow": 200000,
+    "contextTokens": 106841,
+    "percentage": 53,
+    "contextWindowIsAuthoritative": true
+  }
+}

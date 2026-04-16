@@ -1,0 +1,23 @@
+{
+  "id": "conv-1775704158820-6oxnstl6t",
+  "providerId": "claude",
+  "title": "I need clarification on your intent. You've ref...",
+  "titleGenerationStatus": "success",
+  "createdAt": 1775704158820,
+  "updatedAt": 1775704782346,
+  "lastResponseAt": 1775704769371,
+  "sessionId": "0714b4a7-7387-4545-9b43-6e72dc6aaa66",
+  "providerState": {
+    "providerSessionId": "0714b4a7-7387-4545-9b43-6e72dc6aaa66"
+  },
+  "currentNote": "CLAUDE.md",
+  "usage": {
+    "model": "haiku",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 1649,
+    "cacheReadInputTokens": 18189,
+    "contextWindow": 200000,
+    "contextTokens": 19839,
+    "percentage": 10
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "conv-1776061608509-ufwzff6mi",
+  "providerId": "claude",
+  "title": "Update knowledge base article with images",
+  "titleGenerationStatus": "success",
+  "createdAt": 1776061608510,
+  "updatedAt": 1776062954978,
+  "lastResponseAt": 1776062306448,
+  "sessionId": "55c38c4d-928e-468a-af12-f8c6058d16bd",
+  "providerState": {
+    "providerSessionId": "55c38c4d-928e-468a-af12-f8c6058d16bd"
+  },
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 3170,
+    "cacheReadInputTokens": 38454,
+    "contextWindow": 200000,
+    "contextTokens": 41625,
+    "percentage": 21,
+    "contextWindowIsAuthoritative": true
+  }
+}

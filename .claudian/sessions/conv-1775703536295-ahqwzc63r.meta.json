@@ -1,0 +1,24 @@
+{
+  "id": "conv-1775703536295-ahqwzc63r",
+  "providerId": "claude",
+  "title": "Initialize knowledge base wiki structure",
+  "titleGenerationStatus": "success",
+  "createdAt": 1775703536296,
+  "updatedAt": 1775704132348,
+  "lastResponseAt": 1775704092863,
+  "sessionId": "12d81943-ec7d-4322-b8af-17f355ae16da",
+  "providerState": {
+    "providerSessionId": "12d81943-ec7d-4322-b8af-17f355ae16da"
+  },
+  "currentNote": "CLAUDE.md",
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 480,
+    "cacheReadInputTokens": 108991,
+    "contextWindow": 200000,
+    "contextTokens": 109472,
+    "percentage": 55,
+    "contextWindowIsAuthoritative": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "conv-1776069962791-spm4uudnd",
+  "providerId": "claude",
+  "title": "Create frontend patterns and agent state wikis",
+  "titleGenerationStatus": "success",
+  "createdAt": 1776069962792,
+  "updatedAt": 1776320061207,
+  "lastResponseAt": 1776070355156,
+  "sessionId": "bf9e8e67-3a6b-4a03-b79b-70ee30378687",
+  "providerState": {
+    "providerSessionId": "bf9e8e67-3a6b-4a03-b79b-70ee30378687"
+  },
+  "currentNote": "outputs/harness-在前端项目中的增强应用-2026-04-08.md",
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 848,
+    "cacheReadInputTokens": 85291,
+    "contextWindow": 200000,
+    "contextTokens": 86140,
+    "percentage": 43,
+    "contextWindowIsAuthoritative": true
+  }
+}
