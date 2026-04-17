@@ -82,6 +82,8 @@ Agent 将状态分为至少两层：
 
 **权限边界设计**是子 Agent 的核心工程挑战：既要给予足够上下文，又要防止无限递归和状态污染。
 
+**心智模型**（来自 Thariq / Anthropic）：判断是否该用 Subagent 的标准是 **"我还需要这个工具输出本身，还是只需要结论？"** 如果只需要结论，探索噪音（大量文件读取、搜索、死路）应留在子上下文中，退出时被垃圾回收，父上下文只接收精炼的最终报告。详见 [[context-engineering]] 的 Subagent 上下文管理一节。
+
 ---
 
 ## 与 Harness 工程的关系
@@ -121,3 +123,5 @@ Raschka 的开源 [mini-coding-agent](https://github.com/rasbt/mini-coding-agent
 - Sebastian Raschka, PhD: *Components of A Coding Agent* (2026-04-04)
   - `raw/Components of A Coding Agent.md`
   - https://magazine.sebastianraschka.com/p/components-of-a-coding-agent
+- Thariq Shihipar / Anthropic: *Using Claude Code: Session Management & 1M Context* (2026-04-16)
+  - 贡献：Subagent 作为上下文管理工具的心智模型

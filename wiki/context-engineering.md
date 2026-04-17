@@ -14,14 +14,16 @@
 - 无关内容一旦占到上下文的大头，Agent 的决策质量明显下滑
 - 很多看起来像"模型能力不足"的问题，可以追溯到上下文组织不当
 
+**经验阈值**：Claude Code 的 1M 上下文模型在 **~300-400k tokens** 处开始出现可感知的性能退化，但高度依赖任务类型——不是硬性规则。（来源：Thariq / Anthropic, 2026-04-16）
+
 ---
 
 ## 上下文实际成本构成
 
-以 Claude Code（200K 上下文）为例，并非所有空间都可用：
+以 Claude Code 为例（早期为 200K，2026 Q1 起升级为 **1M 上下文**），并非所有空间都可用：
 
 ```text
-200K 总上下文
+200K 总上下文（注：以下数字基于早期 200K 窗口估算，1M 窗口下固定开销占比更低，但绝对值相近）
 ├── 固定开销 (~15-20K)
 │   ├── 系统指令: ~2K
 │   ├── 所有启用的 Skill 描述符: ~1-5K
@@ -122,6 +124,48 @@ Preserve in priority order:
 5. Tool outputs (can delete, keep pass/fail only)
 ```
 
+### /compact vs /clear：两种减重方式的本质区别
+
+| 方式 | 机制 | 优点 | 缺点 | 适用场景 |
+|------|------|------|------|---------|
+| **/compact [hint]** | 模型自动总结会话历史，用摘要替换原文 | 低成本、可用 hint 引导方向 | 有损——模型决定什么重要 | 任务中段、细节可模糊、保持动量 |
+| **/clear + 手写 brief** | 丢弃全部历史，你手写下一步需要的上下文 | 零 context rot、精准控制 | 需人工投入 | 高风险下一步、从 100K 探索中提炼出一个事实 |
+
+**核心权衡**：/compact 是"模型说了算"，/clear 是"你说了算"。
+
+### Bad Compact 的根因
+
+Bad compact 发生在**模型无法预测你的下一步方向**时：
+
+- 例：长时间 debug 后 autocompact 触发，摘要聚焦于调试过程；你的下一条消息是"顺便修一下之前看到的 bar.ts 里的 warning"——但这条 warning 已被摘要丢弃
+- **雪上加霜**：compact 发生在 context rot 最严重的时刻（上下文最满时），模型智力处于最低点
+- **解法**：主动在合适时机 `/compact` + 带描述（如 `/compact focus on the auth refactor, drop the test debugging`），不要等自动触发
+
+---
+
+## 会话管理：五种分支操作
+
+当 Claude 完成一轮操作后，你面临一个**决策点**——下一步如何处理上下文：
+
+| 场景 | 应选操作 | 原因 |
+|------|---------|------|
+| 同一任务，上下文仍相关 | **Continue** | 一切仍在负载中，不值得重建 |
+| Claude 走了错误路径 | **Rewind**（double-Esc） | 保留有用的文件读取，丢弃失败尝试，用新知识重新提问 |
+| 任务中段但会话被过时的调试/探索撑大 | **/compact \<hint\>** | 低成本；模型决定什么重要，可用 hint 引导 |
+| 开始一个全新任务 | **/clear** | 零 rot；你完全控制携带什么上下文 |
+| 下一步会产生大量输出但你只需要结论 | **Subagent** | 中间工具噪音留在子上下文；只有最终报告返回 |
+
+**上下文携带量谱系**（从少到多）：/clear（仅你的 brief）→ /compact（有损摘要）→ Subagent（全部 + 结果）→ Rewind（前缀保留、尾部裁切）→ Continue（全部保留）
+
+### Rewind 优于纠正
+
+**Rewind**（`/rewind` 或 double-Esc）是最被低估的上下文管理习惯：
+
+- **纠正模式**：Claude 读文件 → 尝试 A（失败）→ "不行，试 B" → 尝试 B（失败）→ "不行，试 C" → 尝试 C（成功）。上下文 = 读取 + 2 次失败 + 2 次修正 + 修复
+- **Rewind 模式**：Claude 读文件 → 尝试 A（失败）→ **Rewind 到文件读取后** → "别用 A，foo 模块没暴露那个接口，直接用 C" → 尝试 C（成功）。上下文 = 读取 + 1 条精准提示 + 修复
+
+**进阶技巧**："Summarize from here" 让 Claude 把它尝试过的路径和学到的教训总结为交接消息——相当于**未来的 Claude 给过去的 Claude 写信**，然后 rewind 回去用这个总结重新开始
+
 ---
 
 ## 文件系统作为上下文接口
@@ -145,6 +189,21 @@ Tool Output 是动态上下文的另一大杀手：
 - 命令输出加 `| head -30` 截断
 - 使用 RTK（Rust Token Killer）等工具自动过滤，只留决策需要的核心信息
 - Claude 真正需要的通常只是"过了还是挂了，挂在哪里"
+
+---
+
+## Subagent 作为上下文管理工具
+
+子 Agent 的核心价值不只是并行——更是**上下文隔离**。判断标准：
+
+> **"我还需要这个工具输出本身，还是只需要结论？"**
+
+如果答案是"只需要结论"，就应该用 Subagent：探索噪音（20 次文件读取、12 次搜索、3 条死路）全部留在子上下文中，退出时被回收，父上下文只接收精炼的最终报告。
+
+**典型使用场景**：
+- "Spin up a subagent to verify the result of this work based on the following spec file"
+- "Spin off a subagent to read through this other codebase and summarize how it implemented the auth flow, then implement it yourself in the same way"
+- "Spin off a subagent to write the docs on this feature based on my git changes"
 
 ---
 
@@ -196,3 +255,7 @@ Tool Output 是动态上下文的另一大杀手：
   - `raw/你不知道的 Claude Code：架构、治理与工程实践.md`
 - Andrej Karpathy（"Context Engineering"概念的流行推动者，2025）
 - Cursor 团队（Dynamic Context Discovery 实践）
+- Thariq Shihipar / Anthropic: *Using Claude Code: Session Management & 1M Context* (2026-04-16)
+  - `raw/claude-code-session-management-1m-context/README.md`
+  - https://x.com/trq212/status/2044548257058328723
+  - 贡献：Context Rot 经验阈值（~300-400k）、五种分支操作决策框架、Rewind vs 纠正模式、Bad Compact 根因分析、Subagent 上下文隔离心智模型

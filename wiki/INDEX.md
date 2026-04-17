@@ -90,3 +90,4 @@
 | shareAI-lab: *learn-claude-code: Harness Engineering for Real Agents* (GitHub, 2026-04-15) | [[harness-engineering]], [[memory-system]], [[progressive-disclosure]] |
 | maxlv: *用 Claude Code 将三万行 Go 项目移植到 Rust：Agent Team 实践与 Harness 效率优化* (2026-04-12) | [[agent-team-case-study]], [[multi-agent-patterns]], [[harness-engineering]], [[memory-system]], [[context-engineering]] |
 | Chenyu Zhou et al. (SJTU/SYSU/CMU/OPPO): *Externalization in LLM Agents: A Unified Review of Memory, Skills, Protocols and Harness Engineering* (arxiv 2604.08224, 2026-04-09) | [[externalization-framework]], [[memory-system]], [[skills-classification]], [[mcp]], [[harness-engineering]], [[agent-architecture]] |
+| Thariq Shihipar / Anthropic: *Using Claude Code: Session Management & 1M Context* (X.com, 2026-04-16) | [[context-engineering]], [[claude-code-architecture]], [[coding-agent-components]] |

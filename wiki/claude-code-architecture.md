@@ -62,6 +62,12 @@ Claude Code 可以拆成六层理解：
 不进上下文  → Hooks：确定性脚本 / 审计 / 阻断
 ```
 
+### 1M 上下文与会话管理
+
+Claude Code 的上下文窗口已从 200K 升级至 **1M tokens**。更大的窗口允许更长的自主运行，但也带来 context rot 风险（~300-400k tokens 处开始退化）。每轮操作结束后，用户面临五种分支操作选择：Continue / Rewind / /clear / /compact / Subagent。详见 [[context-engineering]] 的"会话管理：五种分支操作"一节。
+
+**核心规则**：新任务 → 新会话（/clear）；错误路径 → Rewind 而非纠正；主动 `/compact` + 描述优于被动 autocompact。
+
 ### Plan Mode 的工程价值
 
 Plan Mode 把探索和执行拆开：
@@ -274,3 +280,6 @@ Project/
   - `raw/你不知道的 Claude Code：架构、治理与工程实践.md`
   - https://x.com/HiTw93/status/2032091246588518683
   - 配套工具：[tw93/claude-health](https://github.com/tw93/claude-health)（配置健康检查 Skill）
+- Thariq Shihipar / Anthropic: *Using Claude Code: Session Management & 1M Context* (2026-04-16)
+  - `raw/claude-code-session-management-1m-context/README.md`
+  - 贡献：1M 上下文升级、五种分支操作决策框架

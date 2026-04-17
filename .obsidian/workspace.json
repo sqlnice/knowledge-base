@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "CLAUDE.md",
-                "mode": "preview",
+                "file": "raw/claude-code-session-management-1m-context/README.md",
+                "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "CLAUDE"
+              "title": "README"
             }
           }
         ]
@@ -193,8 +193,10 @@
       "icloud-contacts:Update Contacts": false
     }
   },
-  "active": "41153f2289b1e8b4",
+  "active": "4fdc1e46b7ceeac5",
   "lastOpenFiles": [
+    "CLAUDE.md",
+    "raw/claude-code-session-management-1m-context/README.md",
     "raw/claude-code-session-management-1m-context/image_10.jpg",
     "raw/claude-code-session-management-1m-context/image_9.jpg",
     "raw/claude-code-session-management-1m-context/image_8.jpg",
@@ -206,9 +208,6 @@
     "raw/claude-code-session-management-1m-context/image_2.jpg",
     "raw/claude-code-session-management-1m-context/image_1.jpg",
     "raw/claude-code-session-management-1m-context",
-    "raw/claude-code-session-management-1m-context/README.md",
-    "CLAUDE.md",
-    "raw/claude-code-session-management-1m-context/image_10.webp",
     "raw/2044548257058328723/README.md",
     "raw/2044548257058328723",
     "raw/拥抱 AI 这一年：我的工具、实践和思考.md",

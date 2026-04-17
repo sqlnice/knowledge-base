@@ -549,3 +549,11 @@ URL：https://x.com/trq212/status/2044548257058328723
 
 关联更新：
 - `wiki/INDEX.md`：综合主题分区新增 `[[anatomy-of-agent-harness]]` 条目；来源索引新增条目
+
+## [2026-04-17] ingest | Using Claude Code: Session Management & 1M Context (Thariq / Anthropic, 2026-04-16)
+
+来源：`raw/claude-code-session-management-1m-context/README.md`（X.com 长文，含 10 张配图 + 3 条精选评论）
+更新页面：
+- `wiki/context-engineering.md` — Context Rot 经验阈值（~300-400k）、/compact vs /clear 对比、Bad Compact 根因、五种分支操作决策框架、Rewind 优于纠正模式、Subagent 上下文隔离心智模型、1M 上下文窗口更新
+- `wiki/claude-code-architecture.md` — 1M 上下文升级、会话管理五种分支操作
+- `wiki/coding-agent-components.md` — Subagent 心智模型补充
