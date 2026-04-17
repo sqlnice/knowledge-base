@@ -203,8 +203,19 @@
       "icloud-contacts:Update Contacts": false
     }
   },
-  "active": "4fdc1e46b7ceeac5",
+  "active": "eabdf5c9d0da1ef3",
   "lastOpenFiles": [
+    "raw/2044548257058328723/image_10.jpg",
+    "raw/2044548257058328723/image_9.jpg",
+    "raw/2044548257058328723/image_8.jpg",
+    "raw/2044548257058328723/image_7.jpg",
+    "raw/2044548257058328723/image_6.jpg",
+    "raw/2044548257058328723/image_5.jpg",
+    "raw/2044548257058328723/image_4.jpg",
+    "raw/2044548257058328723/image_3.jpg",
+    "raw/2044548257058328723/image_2.jpg",
+    "raw/2044548257058328723/image_1.jpg",
+    "raw/2044548257058328723",
     "raw/拥抱 AI 这一年：我的工具、实践和思考.md",
     "raw/Using Claude Code Session Management & 1M Context.md",
     "outputs/ai-project-health-checks-2026-04-16.md",
@@ -230,18 +241,8 @@
     "wiki/soul-skill-architecture.md",
     "wiki/observability.md",
     "wiki/memory-system.md",
-    "wiki/context-engineering.md",
     "raw/yoyo-harness-introspection/image_1.jpg",
-    "raw/yoyo-harness-introspection/image_5.jpg",
-    "raw/yoyo-harness-introspection/image_4.png",
-    "raw/yoyo-harness-introspection/image_3.jpg",
-    "raw/yoyo-harness-introspection/image_2.jpg",
     "raw/yoyo-harness-introspection",
-    "raw/xhs-worktree-11.jpg",
-    "raw/harness-engineering/hylarucoder-deep-reading-table.jpg",
-    "raw/xhs-worktree-01.jpg",
-    "raw/xhs-worktree-02.jpg",
-    "raw/xhs-worktree-23.jpg",
     "Users/sqlnice/Downloads/Bocloud/EFC",
     "Users/sqlnice/Downloads/Bocloud",
     "Users/sqlnice/Downloads",
@@ -249,7 +250,6 @@
     "Users",
     "raw/harness-engineering",
     "未命名.base",
-    "Clippings",
-    "未命名 1.base"
+    "Clippings"
   ]
 }
