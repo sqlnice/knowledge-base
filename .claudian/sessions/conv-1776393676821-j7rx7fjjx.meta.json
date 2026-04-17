@@ -1,0 +1,24 @@
+{
+  "id": "conv-1776393676821-j7rx7fjjx",
+  "providerId": "claude",
+  "title": "分析技术债务的乘法成本",
+  "titleGenerationStatus": "success",
+  "createdAt": 1776393676822,
+  "updatedAt": 1776393767638,
+  "lastResponseAt": 1776393767638,
+  "sessionId": "101caf3c-e73f-408a-8fe1-36576e1501fe",
+  "providerState": {
+    "providerSessionId": "101caf3c-e73f-408a-8fe1-36576e1501fe"
+  },
+  "currentNote": "CLAUDE.md",
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 14271,
+    "cacheCreationInputTokens": 5332,
+    "cacheReadInputTokens": 22936,
+    "contextWindow": 200000,
+    "contextTokens": 42539,
+    "percentage": 21,
+    "contextWindowIsAuthoritative": true
+  }
+}
