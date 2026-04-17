@@ -185,9 +185,19 @@
               "icon": "git-pull-request",
               "title": "Source Control"
             }
+          },
+          {
+            "id": "a1d98aa6979475ff",
+            "type": "leaf",
+            "state": {
+              "type": "claudian-view",
+              "state": {},
+              "icon": "bot",
+              "title": "Claudian"
+            }
           }
         ],
-        "currentTab": 5
+        "currentTab": 6
       }
     ],
     "direction": "horizontal",
@@ -207,10 +217,12 @@
       "icloud-contacts:Update Contacts": false
     }
   },
-  "active": "c4c5b33aa3f5200c",
+  "active": "41153f2289b1e8b4",
   "lastOpenFiles": [
-    "raw/claude-code-session-management-1m-context/README.md",
     "CLAUDE.md",
+    "wiki/log.md",
+    "outputs/harness-在前端项目中的增强应用-2026-04-08.md",
+    "raw/claude-code-session-management-1m-context/README.md",
     "raw/claude-code-session-management-1m-context/image_10.jpg",
     "raw/claude-code-session-management-1m-context/image_9.jpg",
     "raw/claude-code-session-management-1m-context/image_8.jpg",
@@ -229,7 +241,6 @@
     "outputs/ai-project-health-checks-2026-04-16.md",
     "outputs/harness-在EFC项目中的实践-2026-04-09.md",
     "outputs/wiki-health-check-2026-04-09.md",
-    "outputs/harness-在前端项目中的增强应用-2026-04-08.md",
     "wiki/claude-code-architecture.md",
     "wiki/externalization-framework.md",
     "wiki/anatomy-of-agent-harness.md",
@@ -243,7 +254,6 @@
     "wiki/harness-frontend-patterns.md",
     "wiki/long-running-agent-state.md",
     "harness-frontend-patterns.md",
-    "wiki/log.md",
     "wiki/agent-security.md",
     "wiki/soul-skill-architecture.md",
     "raw/yoyo-harness-introspection",
