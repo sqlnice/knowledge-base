@@ -1,0 +1,24 @@
+{
+  "id": "conv-1776406427018-2ff9hmkug",
+  "providerId": "claude",
+  "title": "Ingest Twitter post to knowledge base",
+  "titleGenerationStatus": "success",
+  "createdAt": 1776406427019,
+  "updatedAt": 1776406668340,
+  "lastResponseAt": 1776406668340,
+  "sessionId": "62c2c25b-1429-47d3-b96f-118120b9a77b",
+  "providerState": {
+    "providerSessionId": "62c2c25b-1429-47d3-b96f-118120b9a77b"
+  },
+  "currentNote": "CLAUDE.md",
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 3,
+    "cacheCreationInputTokens": 483,
+    "cacheReadInputTokens": 33971,
+    "contextWindow": 200000,
+    "contextTokens": 34457,
+    "percentage": 17,
+    "contextWindowIsAuthoritative": true
+  }
+}

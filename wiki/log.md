@@ -515,6 +515,23 @@ URL：https://maxlv.net/blog/porting-mihomo-to-rust-with-claude/
 - Boris Cherny 原则：给模型验证自己工作的方式，质量提升 2-3x
 - AI-First 健康检查有五个基础前提，缺一则退化为口号
 
+## [2026-04-17] ingest | Using Claude Code: Session Management & 1M Context (Thariq @trq212, X.com, 2026-04-16)
+
+来源：`raw/claude-code-session-management-1m-context/README.md`（X.com 推文长文，含 10 张配图，2026-04-16 发布，2026-04-17 抓取）
+作者：Thariq (@trq212)，Anthropic
+URL：https://x.com/trq212/status/2044548257058328723
+数据：275 条回复 · 1,227 转发 · 7,935 赞 · 210 万浏览
+
+内容概要：
+- 上下文窗口 100 万 token 的双刃剑效应与 context rot（约 30-40 万 token 开始出现）
+- 每一轮结束后的五个决策分支：Continue / Rewind / /clear / /compact / Subagent
+- 新会话时机原则：新任务 = 新会话；相关任务可酌情延续
+- Rewind（Esc Esc）的最佳使用场景：优于"纠错式继续"，大幅减少无效上下文
+- /compact vs /clear 对比：有损摘要（模型决定）vs 精确手写 brief（用户决定）
+- Bad compact 触发条件：模型无法预判工作方向 + context rot 最低智能点
+- Subagent 作为上下文隔离手段：中间探索噪音被垃圾回收，只返回结论
+- 决策速查表：5 种情境 → 对应工具 → 原因
+
 ## [2026-04-16] ingest | The Anatomy of an Agent Harness (@akshay_pachaar, X.com, 2026-04-06)
 
 来源：`raw/The Anatomy of an Agent Harness.md`

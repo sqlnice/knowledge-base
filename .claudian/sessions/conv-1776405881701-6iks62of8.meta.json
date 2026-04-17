@@ -4,6 +4,21 @@
   "title": "Ingest X post to knowledge base",
   "titleGenerationStatus": "success",
   "createdAt": 1776405881702,
-  "updatedAt": 1776405900135,
-  "sessionId": null
+  "updatedAt": 1776406425601,
+  "lastResponseAt": 1776406413822,
+  "sessionId": "9925af90-d1f4-40ad-8806-fc28c9ac77e1",
+  "providerState": {
+    "providerSessionId": "9925af90-d1f4-40ad-8806-fc28c9ac77e1"
+  },
+  "currentNote": "CLAUDE.md",
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 569,
+    "cacheReadInputTokens": 79031,
+    "contextWindow": 200000,
+    "contextTokens": 79601,
+    "percentage": 40,
+    "contextWindowIsAuthoritative": true
+  }
 }
