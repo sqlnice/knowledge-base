@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "outputs/ai-project-health-checks-2026-04-16.md",
+                "file": "raw/拥抱 AI 这一年：我的工具、实践和思考.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "ai-project-health-checks-2026-04-16"
+              "title": "拥抱 AI 这一年：我的工具、实践和思考"
             }
           }
         ]
@@ -205,8 +205,10 @@
   },
   "active": "4fdc1e46b7ceeac5",
   "lastOpenFiles": [
-    "outputs/harness-在EFC项目中的实践-2026-04-09.md",
+    "raw/Using Claude Code Session Management & 1M Context.md",
+    "raw/拥抱 AI 这一年：我的工具、实践和思考.md",
     "outputs/ai-project-health-checks-2026-04-16.md",
+    "outputs/harness-在EFC项目中的实践-2026-04-09.md",
     "outputs/wiki-health-check-2026-04-09.md",
     "outputs/harness-在前端项目中的增强应用-2026-04-08.md",
     "wiki/claude-code-architecture.md",
@@ -229,8 +231,6 @@
     "wiki/observability.md",
     "wiki/memory-system.md",
     "wiki/context-engineering.md",
-    "outputs/wiki-lint-2026-04-13.md",
-    "wiki/self-evolving-agent-case-study.md",
     "raw/yoyo-harness-introspection/image_1.jpg",
     "raw/yoyo-harness-introspection/image_5.jpg",
     "raw/yoyo-harness-introspection/image_4.png",
