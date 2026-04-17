@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "raw/claude-code-session-management-1m-context/README.md",
+                "file": "CLAUDE.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "README"
+              "title": "CLAUDE"
             }
           }
         ]
@@ -164,16 +164,6 @@
             }
           },
           {
-            "id": "eabdf5c9d0da1ef3",
-            "type": "leaf",
-            "state": {
-              "type": "claudian-view",
-              "state": {},
-              "icon": "bot",
-              "title": "Claudian"
-            }
-          },
-          {
             "id": "626e051e7551ef63",
             "type": "leaf",
             "state": {
@@ -203,21 +193,22 @@
       "icloud-contacts:Update Contacts": false
     }
   },
-  "active": "4fdc1e46b7ceeac5",
+  "active": "41153f2289b1e8b4",
   "lastOpenFiles": [
-    "CLAUDE.md",
-    "raw/claude-code-session-management-1m-context/README.md",
-    "raw/claude-code-session-management-1m-context/image_10.webp",
-    "raw/claude-code-session-management-1m-context/image_9.webp",
-    "raw/claude-code-session-management-1m-context/image_8.webp",
-    "raw/claude-code-session-management-1m-context/image_7.webp",
-    "raw/claude-code-session-management-1m-context/image_6.webp",
-    "raw/claude-code-session-management-1m-context/image_5.webp",
-    "raw/claude-code-session-management-1m-context/image_4.webp",
-    "raw/claude-code-session-management-1m-context/image_3.webp",
-    "raw/claude-code-session-management-1m-context/image_2.webp",
-    "raw/claude-code-session-management-1m-context/image_1.webp",
+    "raw/claude-code-session-management-1m-context/image_10.jpg",
+    "raw/claude-code-session-management-1m-context/image_9.jpg",
+    "raw/claude-code-session-management-1m-context/image_8.jpg",
+    "raw/claude-code-session-management-1m-context/image_7.jpg",
+    "raw/claude-code-session-management-1m-context/image_6.jpg",
+    "raw/claude-code-session-management-1m-context/image_5.jpg",
+    "raw/claude-code-session-management-1m-context/image_4.jpg",
+    "raw/claude-code-session-management-1m-context/image_3.jpg",
+    "raw/claude-code-session-management-1m-context/image_2.jpg",
+    "raw/claude-code-session-management-1m-context/image_1.jpg",
     "raw/claude-code-session-management-1m-context",
+    "raw/claude-code-session-management-1m-context/README.md",
+    "CLAUDE.md",
+    "raw/claude-code-session-management-1m-context/image_10.webp",
     "raw/2044548257058328723/README.md",
     "raw/2044548257058328723",
     "raw/拥抱 AI 这一年：我的工具、实践和思考.md",

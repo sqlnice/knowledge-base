@@ -1,0 +1,24 @@
+{
+  "id": "conv-1776406724635-uegddg995",
+  "providerId": "claude",
+  "title": "Ingest social media source",
+  "titleGenerationStatus": "success",
+  "createdAt": 1776406724635,
+  "updatedAt": 1776407150703,
+  "lastResponseAt": 1776407069050,
+  "sessionId": "9d260ab2-2619-4d68-a716-d0e132684a71",
+  "providerState": {
+    "providerSessionId": "9d260ab2-2619-4d68-a716-d0e132684a71"
+  },
+  "currentNote": "CLAUDE.md",
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 430,
+    "cacheReadInputTokens": 36791,
+    "contextWindow": 200000,
+    "contextTokens": 37222,
+    "percentage": 19,
+    "contextWindowIsAuthoritative": true
+  }
+}
