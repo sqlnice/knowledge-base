@@ -1,0 +1,24 @@
+{
+  "id": "conv-1777515595408-icw4vboeo",
+  "providerId": "claude",
+  "title": "总结项目成果用于 Agent 申请",
+  "titleGenerationStatus": "success",
+  "createdAt": 1777515595408,
+  "updatedAt": 1777515699328,
+  "lastResponseAt": 1777515699328,
+  "sessionId": "1c2c00a4-8bcb-4b6c-9bbe-6cacf5b005fa",
+  "providerState": {
+    "providerSessionId": "1c2c00a4-8bcb-4b6c-9bbe-6cacf5b005fa"
+  },
+  "currentNote": "outputs/harness-在EFC项目中的实践-2026-04-09.md",
+  "usage": {
+    "model": "sonnet",
+    "inputTokens": 1,
+    "cacheCreationInputTokens": 6481,
+    "cacheReadInputTokens": 52627,
+    "contextWindow": 200000,
+    "contextTokens": 59109,
+    "percentage": 30,
+    "contextWindowIsAuthoritative": true
+  }
+}
