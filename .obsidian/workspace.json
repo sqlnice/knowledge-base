@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "CLAUDE.md",
+                "file": "wiki/loop-engineering.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "CLAUDE"
+              "title": "loop-engineering"
             }
           }
         ]
@@ -188,7 +188,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 722
+    "width": 722,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -204,8 +205,10 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "0808f055cfadd8ba",
+  "active": "ffac9534117c9146",
   "lastOpenFiles": [
+    "wiki/INDEX.md",
+    "CLAUDE.md",
     "wiki/designing-agentic-loops.md",
     "wiki/ralph-loop.md",
     "raw/how-we-built-multi-agent-research-system/README.md",
@@ -247,9 +250,7 @@
     "raw/Loop Engineering..md",
     "raw/Loop Engineering A Technical Roadmap for an Autonomous Loop.md",
     "raw/X 上的 Akshay 🚀：“Andrej Karpathy\"Remove yourself as the bottleneck. Maximize your leverage. Put in very few tokens, and a huge amount of stuff happens on your behalf.\"loop engineering is the exact thing that gets you there.in a hand-run session y.md",
-    "CLAUDE.md",
     "raw/快模型需要慢开发者：超高速 AI coding 时代的工程纪律.md",
-    "raw/Using Claude Code The Unreasonable Effectiveness of HTML.md",
     "raw/claude-code-session-management-1m-context",
     "raw/2044548257058328723"
   ]
