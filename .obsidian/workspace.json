@@ -206,6 +206,8 @@
   },
   "active": "0808f055cfadd8ba",
   "lastOpenFiles": [
+    "wiki/designing-agentic-loops.md",
+    "wiki/ralph-loop.md",
     "raw/how-we-built-multi-agent-research-system/README.md",
     "raw/how-we-built-multi-agent-research-system/image_3.png",
     "raw/how-we-built-multi-agent-research-system/image_2.png",
@@ -248,8 +250,6 @@
     "CLAUDE.md",
     "raw/快模型需要慢开发者：超高速 AI coding 时代的工程纪律.md",
     "raw/Using Claude Code The Unreasonable Effectiveness of HTML.md",
-    "raw/微博正文.md",
-    "outputs/harness-在EFC项目中的实践-2026-04-09.md",
     "raw/claude-code-session-management-1m-context",
     "raw/2044548257058328723"
   ]

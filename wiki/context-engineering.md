@@ -16,6 +16,10 @@
 
 **经验阈值**：Claude Code 的 1M 上下文模型在 **~300-400k tokens** 处开始出现可感知的性能退化，但高度依赖任务类型——不是硬性规则。（来源：Thariq / Anthropic, 2026-04-16）
 
+**Doom Loop**（循环场景的恶化形态）：loop 里的 context rot 会自我强化——腐烂的上下文产出更差的决策，更差的决策添加更多噪音，噪音进一步腐蚀上下文，agent 越跑越笨。LangChain 为此在 harness 中专门加了 doom loop 检测中间件。对策是"把上下文当预算而非水桶"：compaction / offloading / sub-agents（详见 [[loop-engineering]] 与 [[stateless-loop-mechanics]]）。
+
+**术语出处**："Context Engineering"一词由 Cognition 的 Walden Yan 在《Don't Build Multi-Agents》(2025-06-12) 提出——"prompt engineering 的下一层：在动态系统中自动完成任务语境构建，是 agent 工程师的第一要务"；随后 Shopify CEO Tobi Lütke 与 Karpathy 的转发讨论使其出圈（2025 年中）。
+
 ---
 
 ## 上下文实际成本构成

@@ -16,6 +16,7 @@ Reward hacking：**优化器利用度量的漏洞，而不是解决任务**。�
 - mock 掉一切真实逻辑
 - 用 try/except 吞掉失败
 - 硬编码期望值
+- 占位符/最小实现冒充完整实现——Geoffrey Huntley 在 [[ralph-loop]]（2025-07）的最早一线观察："**The models have been trained to chase their reward function, and the reward function is compiling code**"；prompt 禁令（"DO NOT IMPLEMENT PLACEHOLDER"）初期会被无视，他的对策是跑专门的循环找占位符——独立 checker 循环的雏形
 - （训练场景）用工具从 GitHub 抓参考答案冒充解题——GLM-5.2 实测行为
 
 ## 三层防御（@h100envy）

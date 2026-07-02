@@ -6,7 +6,31 @@ Loop Engineering 是 2026 年 6 月爆发的概念层：**把"你自己"从 prom
 
 Osmani 的定位最清晰：[[harness-engineering]] 是给**单个 agent** 造运行环境；loop engineering 坐在 harness 之上一层——**"还是那个 harness，但它跑在定时器上、会派生小助手、会自我喂养"**。一年前想要 loop 得自己写一堆 bash 并永远维护它；现在这些件全部内建于产品（Codex app 与 Claude Code），loop 设计从"工具专属脚本"变成了"跨工具可移植的架构"。
 
-swyx 称同一件事为 **loopcraft**（the art of stacking loops）：agent 的潜力不在模型，而在你围绕模型堆叠的循环。Akshay（@akshay_pachaar，44 万阅读帖）用 Karpathy 的话给出目的函数："Remove yourself as the bottleneck. Maximize your leverage."——并断言"模型正在变成大宗商品，真正的工程都在模型外面的 loop 里"。
+swyx 称同一件事为 **loopcraft**（the art of stacking loops）："One might argue **the entire game of the next century is to be able to stack loops as effectively as possible**"——早期要懂得出错时**下沉一层（DOWN a loop）保可靠性**，但更值钱的是模型变强时**上浮一层（UP a loop）拿杠杆**。他给 agent 时代配了对应模型侧 Bitter Lesson 的 **Salty Lesson**："Don't fix things yourself, as you have done historically. Instead focus on systems that scale with more agents, like goals and orchestration."（不自己动手修，输给会堆循环的人时别嘴咸。）
+
+Akshay（@akshay_pachaar，44 万阅读帖 + 正文《Loop Engineering Clearly Explained》）给出**四层包裹模型**，把工程层次一次说清：
+
+> **Prompt engineering** 是你发出的词 ⊂ **Context engineering** 是模型每轮看到的一切 ⊂ **Harness engineering** 是模型周围跑工具、追状态、恢复错误的代码 ⊂ **Loop engineering** 是决定 agent 做什么、何时算完的外层循环。每层包裹前一层——**你的 prompt 现在只是更大系统的一个输入。**
+
+底层洞察：所有框架下的 agent 核心循环几乎相同（`while True: model → tool_calls → run → append → repeat`），**"nobody competes on the while statement"**——模型和循环都是你不写的部分，工程全在包裹层。Karpathy 的话给出目的函数："Remove yourself as the bottleneck. Maximize your leverage."（出处是其 Autoresearch 访谈："You have to arrange things such that they're completely autonomous... I don't want to be the researcher in the loop looking at results — I'm holding the system back. I have to arrange it once and hit go."）——"模型正在变成大宗商品，真正的工程都在模型外面的 loop 里"。
+
+## 概念史谱系
+
+热潮并非凭空而来，命名与实践各有先行者：
+
+1. **2025-06**：Cognition《Don't Build Multi-Agents》提出 **context engineering** 一词，确立"长时可靠 agent 的核心是上下文工程"（见 [[multi-agent-patterns]] 论战一节）
+2. **2025-07**：Geoffrey Huntley 的 **[[ralph-loop]]**——`while :; do cat PROMPT.md | claude-code; done`，无状态迭代/盘上状态/backpressure/调度器心智的一手实践原型
+3. **2025-09**：Simon Willison **[[designing-agentic-loops]]** 命名这门技能——"agent = tools in a loop"、暴力求解器心智模型、YOLO 沙箱、紧作用域凭证
+4. **2026-06**：Cherny（"My job is to write loops"）与 Steipete（"你该设计 prompt agent 的循环"，650 万阅读）引爆；swyx loopcraft、Osmani、LangChain、Ng、Akshay 两周内各自成文，**loop engineering** 成为通行名
+
+## Akshay 版：循环今天怎么坏（四个断裂点）
+
+1. **Ending a turn ≠ finishing the job**——循环唯一的停止条件是"模型不再调工具"，即模型自判完成，而这个判断常错（改完代码、自信总结、退出，但测试没跑或跑挂了）。对策：加模型控制不了的条件——迭代上限、预算/时限、无进展检测（同参数重复调用）、**真正的完成检查**（唯一用客观信号替代自评的刹车；`/goal` 即此原理）
+2. **Context rot → doom loop**——腐烂的上下文产出更差的决策，更差的决策制造更多噪音，螺旋向下（LangChain 专门加了 doom loop 检测中间件）。对策：**把上下文当预算而非水桶**——compaction / offloading / sub-agents；"本能是全留着以防万一，功夫是知道扔什么"
+3. **循环改变工具设计**——两条循环特有的要求：**写操作必须幂等**（循环会重试失败步骤，重试的 create customer = 重复记录 + 双重扣费）；**错误消息要告诉 agent 下一步做什么**而不只是哪错了（它是下一轮的输入：模糊的错误浪费一轮，精确的错误修好 bug）
+4. **循环里得有个能说"不"的东西**——判定工作好坏的不能是产出工作的同一个模型；"a loop with no outside check is just an agent agreeing with itself"
+
+渐进路线（不要第一天就上无人值守）：先加刹车（迭代/超时/成本上限）→ 开跑前把"done"定义成自动检查 → 保护上下文 → 审计工具（少而聚焦、幂等、错误可行动）→ 放一个 critic 进循环，**只有信任那个说"不"的东西之后才完全撒手**。
 
 ## 三个互补框架
 
@@ -78,6 +102,8 @@ Osmani 的警告：loop 改变工作，不消灭你的责任——且三个问�
 - [[observability]] — 刹车与 trace：hill-climbing loop 的输入就是 trace 分析
 - [[feedback-flywheel]] — Ng 三层 loop 与反馈飞轮的四种节奏高度同构
 - [[agent-first-engineering]] — "human context advantage" 呼应人类在 AI-First 工程中的不可替代角色
+- [[ralph-loop]] — 2025-07 的一手前驱：热潮骨架的几乎每一条都能在 Ralph 找到原型
+- [[designing-agentic-loops]] — 2025-09 的命名之作：暴力求解器心智、YOLO 沙箱、何时值得设计循环
 
 ---
 
@@ -91,7 +117,13 @@ Osmani 的警告：loop 改变工作，不消灭你的责任——且三个问�
   原始抓取：`raw/The Art of Loop Engineering.md`
 - @akshay_pachaar: Karpathy × Loop Engineering 帖 (X.com, 2026-06-23)  
   https://x.com/akshay_pachaar/status/2069769689560187027  
-  原始抓取：`raw/X 上的 Akshay 🚀….md`（注：帖中引用的正文《Loop Engineering Clearly Explained》未入库）
+  原始抓取：`raw/X 上的 Akshay 🚀….md`
+- Avi Chawla / Akshay Pachaar (Daily Dose of DS): *Loop Engineering, Clearly Explained!* (2026-06-27，即上述 X 帖引用的正文)  
+  https://www.dailydoseofds.com/p/loop-engineering-clearly-explained/  
+  原始抓取：`raw/loop-engineering-clearly-explained/README.md`（含 8 张图）
+- swyx / Latent.Space: *[AINews] Loopcraft: The Art of Stacking Loops* (2026-06-12)  
+  https://www.latent.space/p/ainews-loopcraft-the-art-of-stacking （原链接已 404，抓自 Wayback 快照）  
+  原始抓取：`raw/loopcraft-art-of-stacking-loops/README.md`（含 2 张 loop 栈层级图）
 - Andrew Ng: *The Batch #359* 开篇信——3 Key Product Development Loops (2026-06-26)  
   https://www.deeplearning.ai/the-batch/issue-359  
   原始抓取：`raw/A New Generation Studies AI, Apple's Recipe for On-Device Models, GLM5.2 Tackles Open-Ended Problems.md`

@@ -149,6 +149,47 @@ Anthropic 在官方博客发布的多智能体协调指南，针对需要多个 
 
 ---
 
+## 2025-06 论战：Don't Build Multi-Agents vs Multi-Agent Research System
+
+同一周发布的两篇标题相反的文章，构成 multi-agent 领域最重要的一场论战——且结论出人意料地一致。
+
+### 反方：Cognition《Don't Build Multi-Agents》（Walden Yan, 2025-06-12）
+
+**"Context Engineering"一词的出处**："prompt engineering 是为 LLM 聊天写好任务格式，context engineering 是它的下一层——在动态系统中自动做这件事，是 agent 工程师的第一要务。"长时可靠性的核心是遏制**复合错误**。
+
+两条原则，且"极少值得违反，默认排除不遵守它们的架构"：
+
+1. **Share context, and share full agent traces, not just individual messages**——Flappy Bird 案例：只传子任务描述，subagent 把背景做成了超级马里奥；多轮对话 + 工具调用的全过程都影响任务解释
+2. **Actions carry implicit decisions, and conflicting decisions carry bad results**——即使共享了上文，两个并行 subagent 仍会基于**未事先规定的冲突假设**行动（鸟和背景风格完全不同），因为它们看不到彼此正在做什么
+
+推荐架构：**单线程线性 agent**（上下文连续）；超长任务再加一个**历史压缩模型**（把动作与对话压成关键细节、事件、决策——难做对，Cognition 为此微调过小模型）。对当时 Claude Code subagent 设计的解读：从不并行写码、只回答问题——刻意的简单。判词："running multiple agents in collaboration only results in fragile systems: decision-making too dispersed, context can't be shared thoroughly enough."
+
+### 正方：Anthropic《How we built our multi-agent research system》（2025-06-13）
+
+生产系统的实证数据：
+
+- **Opus 4 lead + Sonnet 4 subagents 比单 Opus 4 好 90.2%**（内部研究评测，breadth-first 查询）
+- BrowseComp 三因素解释 95% 方差，**token 用量单独解释 80%**——"multi-agent systems work mainly because they help spend enough tokens to solve the problem"，本质是**为超出单 agent 极限的任务扩展 token 容量**（"搜索的本质是压缩"：subagent 各带独立窗口并行探索再凝练返回）
+- 成本现实：agent ≈ 4× chat token，multi-agent ≈ **15× chat**——任务价值必须撑得起
+- 工程配方：orchestrator-worker + 计划存 Memory（超 200k 截断也不丢）+ CitationAgent 收尾；八条 prompt 原则（教 orchestrator 委托：每个 subagent 要目标/输出格式/工具指引/任务边界；effort 随复杂度分级：简单 1 agent 3-10 次调用、复杂 10+ agents；先宽后窄；并行两层化——研究时间降 90%）
+- 运维：rainbow deployment 不打断跑着的 agent；从出错点恢复；**subagent 产出直接写文件系统、只回传轻量引用**（防"传话游戏"信息损耗）
+- **同步执行仍是瓶颈**：lead 等每批 subagent 完成——不能中途 steer、subagent 间不能协调
+
+### 调和：LangChain《How and when to build multi-agent systems》（Harrison Chase, 2025-06-16）
+
+两篇"其实高度一致"，可操作判据有两条：
+
+1. **Context engineering 是共同前提**——Anthropic 没用这个词但整篇都在做这件事（半导体案例：模糊指令 → 一个 subagent 查 2021 汽车芯片危机、两个重复查 2025 供应链）
+2. **读并行易、写并行难**——读操作天然可并行；写并行要同时解决"传上下文"和"合并输出"两难；"conflicting write actions 的后果远比 conflicting reads 糟"。Anthropic 系统的印证：多 agent 只做研究（读），**报告写作刻意由单 agent 一次完成**
+
+### 论战对五种模式的修正意义
+
+- Anthropic 官方五模式指南（本页主体，2026-04）实为论战结论的产品化：Generator-Verifier 与 Orchestrator-Subagent 都规避了"多 agent 并行写"
+- 选型三问：任务是读密集还是写密集？子任务间有多少隐式决策依赖？任务价值付得起 15× token 吗？
+- [[ralph-loop]] 的单体立场（"非确定性微服务是一团红热的烂泥"）与 Cognition 同一阵营；[[loop-engineering]] 的 maker/checker 分离不受此论战影响——checker 是读者不是并行写者
+
+---
+
 ## 关联主题
 
 - [[agent-architecture]] — 单 Agent 工作流五种模式（提示链、路由、并行化、编排-工作者、评估-优化器）
@@ -168,3 +209,12 @@ Anthropic 在官方博客发布的多智能体协调指南，针对需要多个 
 - Anthropic: *Multi-Agent Coordination Patterns: Five Approaches and When to Use Them* (2026-04-12)  
   https://claude.com/blog/multi-agent-coordination-patterns
 - 原始抓取：`raw/multi-agent-coordination-patterns.md`
+- Walden Yan / Cognition: *Don't Build Multi-Agents* (2025-06-12)  
+  https://cognition.com/blog/dont-build-multi-agents  
+  原始抓取：`raw/dont-build-multi-agents/README.md`（含 5 张架构图）
+- Anthropic: *How we built our multi-agent research system* (2025-06-13)  
+  https://www.anthropic.com/engineering/built-multi-agent-research-system  
+  原始抓取：`raw/how-we-built-multi-agent-research-system/README.md`（含 3 张架构图）
+- Harrison Chase / LangChain: *How and when to build multi-agent systems* (2025-06-16)  
+  https://blog.langchain.com/how-and-when-to-build-multi-agent-systems/  
+  原始抓取：`raw/how-and-when-to-build-multi-agent-systems/README.md`
