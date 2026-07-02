@@ -102,6 +102,7 @@ AI 交互会产生四种可捕捉的学习信号，每种对应基础设施中�
 - [[codex-team-practices]] — 团队实践的对比视角：飞轮强调知识复利，Codex 强调极简规格与 Power User 驱动
 - [[context-engineering]] — HANDOFF.md 跨会话状态与飞轮 per-session 更新节奏是同一机制的两种表述
 - [[self-evolving-agent-case-study]] — yoyo 的持续学习归档（85 条 learnings）和赞助者/社区反馈回路是飞轮机制的工程级实现案例
+- [[llm-wiki-pattern]] — 个人级飞轮案例"让 Agent 替我学习"（李是希）：采集→提炼→应用三层 skill 闭环，外部知识反哺 agent 自身工作体系
 
 ---
 

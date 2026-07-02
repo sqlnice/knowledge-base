@@ -93,6 +93,20 @@ LLM Wiki 的不同：新来源摄入时，LLM 读取、提炼、整合进已有 
 - **qmd**：本地 Markdown 搜索引擎（BM25/向量混合 + LLM 重排），wiki 规模扩大后替代 INDEX 的纯文本导航
 - **Git**：wiki 即代码仓库，免费获得版本历史、分支和协作
 
+## 案例：让 Agent 替我学习（本模式的 agent 主动化版本）
+
+腾讯云开发者李是希把本模式向前推了一步：**不等人喂 raw，agent 自己采集、提炼、应用**。动机是"古法学习"失效——技术迭代过快导致信息量倍增，且范式不稳定、分享良莠不齐，人力无法完成收集与验证。他的态度："既然我学习不过来了，那 Agent 帮我学习；既然我应用得慢，Agent 帮我应用。"
+
+基于 Claude Code + Skills + multi sub-agent 的三层闭环：
+
+| 层 | Skill 示例 | 机制要点 |
+|----|-----------|---------|
+| **采集层** | ai-news（11+ 并行源，跨源共振 +3 分、突破 +2 分，≥4 分入选，seen.json 去重）、podcast-batch（批量转录+分析）、web-collect、research（多源交叉验证） | 人从信息采集第一线撤出，只看提炼后的精华版并反馈 |
+| **提炼层** | ai-practices（严格准入：需 URL、≥50 字、可复用非一次性新闻；子 agent 生成避免同质化，自动去重+索引） | 从资讯流中蒸馏出可复用最佳实践 |
+| **应用层** | workspace-evolve（审计 CLAUDE.md/rules/skills/settings，对比官方+社区最佳实践后实施优化）、doc-writer、podcast-script、tool-builder 等 | **采集的知识反哺 agent 自身工作体系**——下次被调用时它已武装了最新方案 |
+
+与本模式的关系：raw/ 的填充和 wiki 的演化都变成 agent 的日常作业，人的角色从"摄入者"上移为"方向确认者"。核心态度："在知识和范式高速变化的时代，与其追求深入理解每一个东西，不如追求**快速沉淀和验证**每一个有价值的东西。"应用层的 workspace-evolve 使闭环自指——知识库不仅存知识，还定期用知识改造自己的配置（与 [[loop-engineering]] 的 hill-climbing loop 同构：外部知识作为 trace 之外的第二种改进信号）。
+
 ---
 
 ## 关联主题
@@ -104,3 +118,13 @@ LLM Wiki 的不同：新来源摄入时，LLM 读取、提炼、整合进已有 
 - [[harness-engineering]] — CLAUDE.md/AGENTS.md 作为 Guide 的管理模式与 wiki Schema 层演化同构；Lint ≈ Computational Sensor
 - [[compound-engineering]] — `/ce:compound` 的知识沉淀机制与 Ingest 操作同构：都将一次性开发经验持久化为可复用的结构化知识
 - [[feedback-flywheel]] — 飞轮的"每次 AI 交互转化为共享知识"是 LLM Wiki Ingest 操作的团队级实现
+- [[loop-engineering]] — "让 Agent 替我学习"闭环是 hill-climbing loop 的知识版：采集信号回写工作空间配置
+- [[skills-classification]] — 三层闭环的每个环节都以 skill 为载体：采集/提炼/应用各司其职
+
+---
+
+## 来源（案例部分）
+
+- 李是希 / 腾讯云开发者: *自掏腰包一万元，拥抱 AI 这一年，我的工具、实践和思考* (2026-04-10)  
+  https://mp.weixin.qq.com/s?__biz=MzI2NDU4OTExOQ==&mid=2247695194&idx=1&sn=030591ea76020210c5f06692fb30243f  
+  原始抓取：`raw/拥抱 AI 这一年：我的工具、实践和思考.md`

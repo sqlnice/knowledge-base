@@ -56,6 +56,9 @@
 | [[harness-engineering-principles]] | @hylarucoder | Harness Engineering 六原则：代码仓库唯一记录系统、文件即地图、品味编码为规则、计划一等工件、持续垃圾回收、卡住修环境；评论洞见：SOUL.md+SKILL.md 两层架构、Hook 是基本盘 |
 | [[self-evolving-agent-case-study]] | @yuanhao (yoyo) | 自进化 Rust Agent 内观：三阶段 Pipeline、不可变文件安全架构、两层记忆系统（JSONL 归档 + 活跃上下文）、约束三层模型（技术/经济/社会）、攀岩绳哲学 |
 | [[agent-team-case-study]] | maxlv（maxlv.net） | Agent Team 实战：四角色分工（PM/Architect/Engineer/QA）、ADR+Spec 驱动开发、里程碑边界重启、CLAUDE.md 设计原则、31,178 行 Go→Rust 移植完整案例 |
+| [[pocock-failure-modes]] | Matt Pocock（i陆三金转述） | AI 编程六大失败模式：设计概念/通用语言/反馈循环/深模块/灰箱思维/智慧区-愚蠢区，每模式一个 skill、一部软件工程经典；grill-me 优于 plan 模式；反对 specs-to-code |
+| [[html-as-output-format]] | Thariq / Anthropic | HTML 取代 Markdown 作为 agent→人输出格式：信息密度、可读性、易分享、双向交互（copy-as-prompt）、一次性定制编辑器；"Stay in the loop"——comprehension debt 的可读性解药 |
+| [[fast-models-slow-developers]] | Sarah Chieng / Cerebras | 1,200 tok/s（20x）时代的工程纪律：快慢模型分层编排、验证/重构基本免费、cherry-picking 诱导品味、实时协作心态、四文件状态系统（agents/plan/progress/verify.md） |
 
 ## 来源索引
 
@@ -99,3 +102,7 @@
 | @h100envy: *Loop Engineering: A Technical Roadmap for an Autonomous Loop* (X.com, 2026-06-22) | [[stateless-loop-mechanics]], [[reward-hacking-defense]], [[loop-engineering]], [[context-engineering]], [[agent-security]], [[observability]], [[long-running-agent-state]] |
 | @akshay_pachaar: Karpathy × Loop Engineering 帖 (X.com, 2026-06-23；其引用正文《Loop Engineering Clearly Explained》未入库) | [[loop-engineering]] |
 | Andrew Ng / The Batch #359 (2026-06-26；仅收录 Ng 开篇信 + GLM-5.2 reward hacking 部分) | [[loop-engineering]], [[reward-hacking-defense]], [[feedback-flywheel]], [[agent-first-engineering]] |
+| i陆三金（微博转述 Matt Pocock）: *Matt Pocock 六大失败模式与 skills 仓库* (2026-04-28) | [[pocock-failure-modes]], [[skills-classification]], [[context-engineering]], [[reward-hacking-defense]] |
+| Thariq Shihipar / Anthropic: *Using Claude Code: The Unreasonable Effectiveness of HTML* (X.com, 2026-05-09) | [[html-as-output-format]], [[loop-engineering]], [[llm-wiki-pattern]] |
+| Sarah Chieng / Cerebras: *Fast Models Need Slow Developers* (AI Engineer 演讲, 2026-05-23) | [[fast-models-slow-developers]], [[loop-engineering]], [[long-running-agent-state]], [[context-engineering]], [[multi-agent-patterns]] |
+| 李是希 / 腾讯云开发者: *自掏腰包一万元，拥抱 AI 这一年，我的工具、实践和思考* (2026-04-10) | [[llm-wiki-pattern]], [[agent-first-engineering]], [[claude-code-worktree]], [[observability]], [[feedback-flywheel]], [[harness-engineering]] |

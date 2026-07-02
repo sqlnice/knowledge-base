@@ -136,6 +136,12 @@ LangChain 的"Trace 分析 Skill"工作流，用于驱动 Harness 迭代：
 
 ---
 
+## 人侧实时监控：Agent 闲置检测（Cockpit 案例）
+
+Trace 和评测回答"Agent 做得对不对"，但多机并行场景还有一个更朴素的盲点：**Agent 是不是卡住没人管**。李是希自研的 Cockpit 是跨机器任务状态仪表盘——Agent 任务分布在 Windows 远程机/Linux 远程机/本地/虚拟机上时，用 Hooks 驱动生命周期状态自动同步，即时暴露因"等待审核"、"异常报错"而长时间闲置的 Agent。并行规模上去之后，闲置比出错更常见也更隐蔽；这与 [[stateless-loop-mechanics]] 的 heartbeat 机制针对同一类问题（silent death），只是从单 loop 尺度扩展到了多机多 Agent 尺度。详见 [[claude-code-worktree]] 的桌面工具链一节。
+
+---
+
 ## 关联主题
 
 - [[agent-evaluation]] — 评估方法论深度展开：单轮/完整/多轮评估；trajectory/response/state 三类断言；环境隔离
@@ -158,3 +164,5 @@ LangChain 的"Trace 分析 Skill"工作流，用于驱动 Harness 迭代：
 - LangChain: *Improving Deep Agents with Harness Engineering* (2026-02-18)
   - `raw/Improving Deep Agents with Harness Engineering.md`
 - Anthropic: *Agent Evaluation* — 评估方法论框架
+- 李是希 / 腾讯云开发者: *拥抱 AI 这一年*（Cockpit 案例, 2026-04-10）
+  - `raw/拥抱 AI 这一年：我的工具、实践和思考.md`

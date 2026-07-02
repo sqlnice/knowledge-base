@@ -638,3 +638,58 @@ URL：https://www.deeplearning.ai/the-batch/issue-359
 产出：
 - 并入 `wiki/loop-engineering.md`（Ng 三时间尺度框架）
 - 并入 `wiki/reward-hacking-defense.md`（训练侧同构案例）
+
+## [2026-07-02] ingest | Matt Pocock 六大失败模式（i陆三金微博转述, 2026-04-28）
+
+来源：`raw/微博正文.md`（skills 仓库 3 万 star 登顶 GitHub Trending 的背景转述）
+URL：https://weibo.com/1706699904/5292728204132909
+备注：Matt Pocock skills 仓库（github.com/mattpocock/skills）与两个 AI Engineer 演讲视频未入库
+
+内容概要：
+- 核心论点：软件工程基本功在 AI 时代比以往更重要
+- 六大失败模式 × 六个 skill × 六部经典：设计概念/Brooks（grill-me，优于 plan 模式）、通用语言/DDD、跑在前灯前面/《程序员修炼之道》（tdd 强制红绿重构防作弊）、深模块/Ousterhout、灰箱思维/Kent Beck（设计接口委托实现，反对 specs-to-code）、智慧区-愚蠢区（~100k token，DAG 看板并行）
+
+产出：
+- 新建 `wiki/pocock-failure-modes.md`（来源专文）
+
+## [2026-07-02] ingest | Using Claude Code: The Unreasonable Effectiveness of HTML（Thariq / Anthropic, 2026-05-09）
+
+来源：`raw/Using Claude Code The Unreasonable Effectiveness of HTML.md`
+URL：https://x.com/trq212/status/2052809885763747935 ；示例集 thariqs.github.io/html-effectiveness
+
+内容概要：
+- 100 行以上 markdown 没人读完 → HTML 成为 agent→人的输出格式
+- 六大理由：信息密度、可读性、易分享（S3 链接）、双向交互（copy-as-prompt 闭环）、Claude Code 上下文摄入、joyful
+- 用例：spec 探索文件网、每 PR 附 HTML code explainer、设计原型调参、报告研究、一次性定制编辑器（export 按钮收尾）
+- 取舍：token 更贵、生成慢 2-4x、HTML diff 难 review（最大缺点）
+- "Stay in the loop"：comprehension debt 的可读性解药
+
+产出：
+- 新建 `wiki/html-as-output-format.md`
+
+## [2026-07-02] ingest | Fast Models Need Slow Developers（Sarah Chieng / Cerebras, AI Engineer, 2026-05-23）
+
+来源：`raw/快模型需要慢开发者：超高速 AI coding 时代的工程纪律.md`（bestblogs 字幕+摘要版）
+URL：https://www.youtube.com/watch?v=TeGsFFNqRLA
+
+内容概要：
+- Codex Spark 1,200 tok/s（20x）：慢速时代的坏习惯将以 20x 速度生成技术债
+- 推理栈提速原理：memory wall/SRAM 上晶圆、disaggregated inference（prefill/decode 分离）、MoE/REAP、KV cache 复用
+- Playbook：快慢模型分层编排（大模型规划+快模型执行+轨迹固化为 skill）、验证/重构基本免费应嵌入每步、75 版本 cherry-picking 诱导品味、实时协作 pair programmer 心态、护栏（禁删文件/max diff size）
+- 上下文管理更迫切：compaction 10 分钟 → 30 秒；四文件状态系统（agents/plan/progress/verify.md）
+
+产出：
+- 新建 `wiki/fast-models-slow-developers.md`
+
+## [2026-07-02] ingest | 拥抱 AI 这一年：我的工具、实践和思考（李是希 / 腾讯云开发者, 2026-04-10）
+
+来源：`raw/拥抱 AI 这一年：我的工具、实践和思考.md`
+URL：https://mp.weixin.qq.com/s?__biz=MzI2NDU4OTExOQ==&mid=2247695194&idx=1&sn=030591ea76020210c5f06692fb30243f
+处理方式（经确认）：不建专页，增量拆并进既有页面；OpenAI 四层 Harness 落地表述已被 agent-first-engineering 覆盖，不重复收录
+
+内容概要与拆并去向：
+- "让 Agent 替我学习"三层 skill 闭环（采集 ai-news/podcast-batch/research → 提炼 ai-practices → 应用 workspace-evolve）→ `wiki/llm-wiki-pattern.md` 新增案例章节
+- 四阶段范式演进（Prompt → Context → SDD/Spec Kit → Harness）+ Jagged Intelligence 直觉论 → `wiki/agent-first-engineering.md` 新增两节
+- macOS 多 Agent 桌面工具链（AeroSpace/Raycast/Ghostty/tmux 等 + 自研 Cockpit 跨机器仪表盘）→ `wiki/claude-code-worktree.md` 新增章节
+- Cockpit 闲置检测（人侧观测空档）→ `wiki/observability.md` 新增章节
+- 关联更新：`wiki/feedback-flywheel.md`（个人级飞轮链接）
