@@ -206,6 +206,12 @@
   },
   "active": "0808f055cfadd8ba",
   "lastOpenFiles": [
+    "raw/how-we-built-multi-agent-research-system/README.md",
+    "raw/how-we-built-multi-agent-research-system/image_3.png",
+    "raw/how-we-built-multi-agent-research-system/image_2.png",
+    "raw/how-we-built-multi-agent-research-system/image_1.png",
+    "raw/how-we-built-multi-agent-research-system",
+    "raw/wiki-memory.md",
     "raw/loop-engineering-clearly-explained/README.md",
     "raw/how-and-when-to-build-multi-agent-systems/README.md",
     "raw/dont-build-multi-agents/README.md",
@@ -219,9 +225,6 @@
     "raw/dont-build-multi-agents/image_4.png",
     "raw/dont-build-multi-agents/image_3.png",
     "raw/dont-build-multi-agents/image_2.png",
-    "raw/dont-build-multi-agents/image_1.png",
-    "raw/everything-is-a-ralph-loop/image_4.jpeg",
-    "raw/everything-is-a-ralph-loop/image_3.jpeg",
     "raw/how-and-when-to-build-multi-agent-systems",
     "raw/dont-build-multi-agents",
     "raw/everything-is-a-ralph-loop",
@@ -247,10 +250,7 @@
     "raw/Using Claude Code The Unreasonable Effectiveness of HTML.md",
     "raw/微博正文.md",
     "outputs/harness-在EFC项目中的实践-2026-04-09.md",
-    "outputs/harness-在前端项目中的增强应用-2026-04-08.md",
-    "raw/claude-code-session-management-1m-context/README.md",
     "raw/claude-code-session-management-1m-context",
-    "raw/2044548257058328723",
-    "raw/yoyo-harness-introspection"
+    "raw/2044548257058328723"
   ]
 }
