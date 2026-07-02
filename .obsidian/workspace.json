@@ -174,7 +174,7 @@
             }
           },
           {
-            "id": "a1d98aa6979475ff",
+            "id": "0808f055cfadd8ba",
             "type": "leaf",
             "state": {
               "type": "claudian-view",
@@ -200,10 +200,11 @@
       "command-palette:打开命令面板": false,
       "bases:新建数据库": false,
       "claudian:Open Claudian": false,
-      "icloud-contacts:Update Contacts": false
+      "icloud-contacts:Update Contacts": false,
+      "realclaudian:Open Claudian": false
     }
   },
-  "active": "ffac9534117c9146",
+  "active": "0808f055cfadd8ba",
   "lastOpenFiles": [
     "raw/A New Generation Studies AI, Apple's Recipe for On-Device Models, GLM5.2 Tackles Open-Ended Problems.md",
     "raw/The Art of Loop Engineering.md",
