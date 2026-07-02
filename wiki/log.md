@@ -557,3 +557,84 @@ URL：https://x.com/trq212/status/2044548257058328723
 - `wiki/context-engineering.md` — Context Rot 经验阈值（~300-400k）、/compact vs /clear 对比、Bad Compact 根因、五种分支操作决策框架、Rewind 优于纠正模式、Subagent 上下文隔离心智模型、1M 上下文窗口更新
 - `wiki/claude-code-architecture.md` — 1M 上下文升级、会话管理五种分支操作
 - `wiki/coding-agent-components.md` — Subagent 心智模型补充
+
+## [2026-07-02] ingest | Loop Engineering（Addy Osmani, 2026-06-07）
+
+来源：`raw/Loop Engineering.md`（博客原文）+ `raw/Loop Engineering..md`（X 转发版，2026-06-09，两文件内容相同，按同一来源处理）
+URL：https://addyosmani.com/blog/loop-engineering/ ; https://x.com/addyosmani/status/2064127981161959567
+
+内容概要：
+- Loop Engineering 定义：把自己从 prompt agent 的位置替换下来，设计替你 prompt 的系统；坐在 harness 之上一层
+- 导火索：Boris Cherny "My job is to write loops" + Peter Steinberger
+- 五大件 + 磁盘记忆：Automations / Worktrees / Skills / Plugins-Connectors / Sub-agents + State
+- Codex app 与 Claude Code 五大件一一对应 → loop 设计跨工具可移植
+- /loop（按节奏重跑）vs /goal（跑到条件为真，独立小模型判停）
+- 三个随 loop 变好而更尖锐的问题：验证仍在你、comprehension debt、cognitive surrender
+
+产出：
+- 新建 `wiki/loop-engineering.md`（核心综合页）
+- 更新 `wiki/harness-engineering.md`（工程层次结构新增 loop 层 + 关联主题）
+
+## [2026-07-02] ingest | The Art of Loop Engineering（Sydney Runkle / LangChain, 2026-06-17）
+
+来源：`raw/The Art of Loop Engineering.md`
+URL：https://www.langchain.com/blog/the-art-of-loop-engineering
+
+内容概要：
+- 四层 loop 栈（swyx "loopcraft"）：L1 agent loop → L2 verification loop（grader/rubric）→ L3 event-driven loop（cron/webhook/channel）→ L4 hill-climbing loop（trace 分析回写 harness 配置）
+- L4 的回路箭头伸进内层直接改进 agent loop；自动化对象从"工作"变成"改进"
+- 判断：价值正从 L1/L2 向 L3/L4 转移
+- 每层的 human-in-the-loop 位置（敏感操作审批、人作 grader、部署前人审）
+
+产出：
+- 并入 `wiki/loop-engineering.md`（四层栈框架）
+- 更新 `wiki/observability.md`（hill-climbing loop 关联）
+
+## [2026-07-02] ingest | Loop Engineering: A Technical Roadmap for an Autonomous Loop（@h100envy, X.com, 2026-06-22）
+
+来源：`raw/Loop Engineering A Technical Roadmap for an Autonomous Loop.md`（含完整 bash 实现）
+URL：https://x.com/h100envy/status/2068987470960623783
+
+内容概要：
+- Step 0 机器可判定检查：deterministic + idempotent oracle；flaky test 比没有更糟；先跑 10 次验证
+- Stateless iteration 双重理由：context rot（质量）+ 二次方成本（经济）；状态在盘不在窗口
+- 迭代上下文构建：状态 + 当前失败 + 相关文件切片（stack trace + last diff 机械拼装）+ 显式 token 预算
+- 防 reward hacking 三层：prompt 禁令 → test/ diff gate → 跨模型对抗 judge
+- 隔离与爆炸半径：worktree → 容器 --network none（防提示注入）
+- 刹车：MAX_ITER、预算上限、重复失败熔断、heartbeat、结构化 JSONL 日志
+- 四种 loop 死法与日志诊断：runaway / silent death / random walk / understanding debt（日志看不到）
+
+产出：
+- 新建 `wiki/stateless-loop-mechanics.md`（工程手册专页）
+- 新建 `wiki/reward-hacking-defense.md`（与 The Batch GLM-5.2 案例合并）
+- 更新 `wiki/context-engineering.md`、`wiki/agent-security.md`、`wiki/long-running-agent-state.md`、`wiki/observability.md`（关联主题）
+
+## [2026-07-02] ingest | Karpathy × Loop Engineering 帖（@akshay_pachaar, X.com, 2026-06-23）
+
+来源：`raw/X 上的 Akshay 🚀….md`（44 万阅读；帖中引用的正文《Loop Engineering Clearly Explained》未入库）
+URL：https://x.com/akshay_pachaar/status/2069769689560187027
+
+内容概要：
+- Karpathy 目的函数："Remove yourself as the bottleneck. Maximize your leverage."
+- 手动会话的两个人肉瓶颈（决定下一步 + 检查输出）→ 全部移入系统
+- 四件套：trigger / maker / checker（独立于 maker）/ state on disk
+- 退出条件必须先于运行定义；观测性工具 Opik、时序知识图谱状态层 Graphiti
+- "模型正在变成大宗商品，真正的工程在 loop 里"
+
+产出：
+- 并入 `wiki/loop-engineering.md`（起源与共同骨架部分）
+
+## [2026-07-02] ingest | The Batch #359 — Ng 三层产品开发 Loop + GLM-5.2（DeepLearning.AI, 2026-06-26）
+
+来源：`raw/A New Generation Studies AI, Apple's Recipe for On-Device Models, GLM5.2 Tackles Open-Ended Problems.md`
+URL：https://www.deeplearning.ai/the-batch/issue-359
+收录范围（经确认）：仅 Ng 开篇信 + GLM-5.2 的 reward hacking 部分；AFM 3 / ESMFold2 / AI 学位新闻偏离知识库主题，略过
+
+内容概要：
+- Ng 三个时间尺度的产品开发 loop：agentic coding loop（分钟）/ developer feedback loop（小时）/ external feedback loop（天）
+- "Human context advantage"（刻意不称 taste）：人知道 AI 不知道的事 → human-in-the-loop 不可自动化
+- GLM-5.2 训练遭遇 reward hacking（agent 从 GitHub 抓参考解通过测试，比 GLM-5.1 更频繁）；对策：规则过滤器 + LLM 裁判 + dummy 数据继续训练
+
+产出：
+- 并入 `wiki/loop-engineering.md`（Ng 三时间尺度框架）
+- 并入 `wiki/reward-hacking-defense.md`（训练侧同构案例）

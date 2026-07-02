@@ -185,6 +185,8 @@ Sub-agents 的权限设计原则（来自 [[agent-engineering-guide]]）：
 - [[harness-engineering]] — Hooks 配置面是安全策略的执行层；PreToolUse hook 作为操作拦截机制
 - [[claude-code-worktree]] — PreToolUse hook 拦截对主仓库的意外写操作；per-worktree 权限隔离
 - [[agent-engineering-guide]] — 子 Agent 最小系统提示原则；避免权限外泄
+- [[stateless-loop-mechanics]] — 无人值守 loop 的爆炸半径设计：worktree → 容器 `--network none`（提示注入的釜底抽薪）；"用它能毁掉什么定义 loop"
+- [[reward-hacking-defense]] — 与提示注入互补的威胁：注入防外部攻击者，reward hacking 防优化器本身
 
 ---
 

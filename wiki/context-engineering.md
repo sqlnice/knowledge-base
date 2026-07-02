@@ -243,6 +243,8 @@ Tool Output 是动态上下文的另一大杀手：
 - [[effective-cursor]] — Cursor Rules/Memory 系统是上下文分层架构的 IDE 级实践案例
 - [[mcp]] — MCP 工具定义是上下文成本最大的隐形来源（GitHub MCP 约 55,000 tokens）；工具槽设计直接影响可用动态上下文量
 - [[claude-code-worktree]] — 每个 worktree 独立干净的上下文是"隔离加载"层的物理实现；集成分身模式防止功能开发污染主线上下文
+- [[stateless-loop-mechanics]] — Context Rot 在自主 loop 场景的根治法：每轮全新上下文 + 带 token 预算的窄文件切片（stack trace + last diff 机械拼装）
+- [[loop-engineering]] — "状态在盘上、不在上下文里"是 loop 共同骨架的第 3 条；上下文工程原则在无人值守循环中的延伸
 
 ---
 

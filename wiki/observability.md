@@ -145,6 +145,8 @@ LangChain 的"Trace 分析 Skill"工作流，用于驱动 Harness 迭代：
 - [[context-engineering]] — Trace 输出噪声控制（成功静默，失败只输出错误）是上下文工程的延伸
 - [[agent-benchmark-landscape]] — SWE-bench、Terminal Bench 等基准测试是大规模评测基础设施的代表
 - [[memory-system]] — 情景记忆（JSONL 会话历史）是 Trace 持久化的底层存储形式
+- [[loop-engineering]] — Hill-climbing loop：trace 分析回写 harness 配置，可观测性从"发现问题"升级为"自动改进"的输入
+- [[stateless-loop-mechanics]] — 结构化 JSONL 日志 + heartbeat 是 trace 思想在 bash loop 尺度的最小实现；四种 loop 死法的日志诊断学
 
 ---
 

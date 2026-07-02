@@ -238,6 +238,8 @@ yoyo 是从 ~200 行起步、通过 GitHub Actions 每 8 小时自动进化、42
 - [[harness-engineering]] — 补偿面框架：Context Reset 作为补偿面迁移的典型案例
 - [[soul-skill-architecture]] — SOUL.md（稳定语义记忆）+ SKILL.md（程序性记忆）两层架构
 - [[feedback-flywheel]] — 每次会话后更新共享文档的团队级节奏：故障信号 → SKILL.md 踩坑记录
+- [[loop-engineering]] — 盘上状态是 loop 的"第六件"与整个系统的脊柱；把 loop 当成夜班、先设计早晨的交接条
+- [[stateless-loop-mechanics]] — 双层状态协议（STATUS.md 人读 + .loop_state.json 机读）：逻辑关键字段必须结构化，不依赖模型每轮怎么复述
 
 ---
 

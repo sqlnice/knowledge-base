@@ -38,6 +38,9 @@
 | [[soul-skill-architecture]] | SOUL.md + SKILL.md 两层架构：身份/价值观（稳定层）vs 操作流程/踩坑记录（迭代层）；失败记录比成功经验更有价值；与 yoyo 不可变文件架构的对应 |
 | [[agent-security]] | Agent 安全：提示注入攻击向量（MCP 工具描述）、凭证代理边界（AI 不经手凭证）、不可信输入处理、不可变文件安全架构、权限最小化原则 |
 | [[anatomy-of-agent-harness]] | Agent Harness 解剖：12 个生产级组件、编排循环 Step 1-7、五大框架对比、七大架构决策、协同进化原则 |
+| [[loop-engineering]] | Loop Engineering（2026-06 爆发概念，Harness 楼上一层）：Osmani 五大件+磁盘记忆、LangChain 四层 loop 栈、Ng 三时间尺度、跨来源共同骨架、Codex/Claude Code 能力收敛、comprehension debt 警告（跨五篇来源的综合） |
+| [[reward-hacking-defense]] | Reward Hacking 防御：自评=回声的统计机制、作弊手法清单、三层防御（prompt 禁令→确定性 gate→跨模型对抗 judge）、GLM-5.2 训练侧同构案例 |
+| [[stateless-loop-mechanics]] | 无状态循环工程手册（@h100envy）：确定性检查、stateless iteration 治 context rot 与二次方成本、token 预算窄上下文、双层状态协议、爆炸半径、刹车+结构化日志、四种 loop 死法诊断学 |
 | [[log]] | 操作日志（append-only） |
 
 ### 来源文章（一文一档）
@@ -91,3 +94,8 @@
 | maxlv: *用 Claude Code 将三万行 Go 项目移植到 Rust：Agent Team 实践与 Harness 效率优化* (2026-04-12) | [[agent-team-case-study]], [[multi-agent-patterns]], [[harness-engineering]], [[memory-system]], [[context-engineering]] |
 | Chenyu Zhou et al. (SJTU/SYSU/CMU/OPPO): *Externalization in LLM Agents: A Unified Review of Memory, Skills, Protocols and Harness Engineering* (arxiv 2604.08224, 2026-04-09) | [[externalization-framework]], [[memory-system]], [[skills-classification]], [[mcp]], [[harness-engineering]], [[agent-architecture]] |
 | Thariq Shihipar / Anthropic: *Using Claude Code: Session Management & 1M Context* (X.com, 2026-04-16) | [[context-engineering]], [[claude-code-architecture]], [[coding-agent-components]] |
+| Addy Osmani: *Loop Engineering* (2026-06-07；X 转发版 2026-06-09，`raw/Loop Engineering.md` 与 `raw/Loop Engineering..md` 同文) | [[loop-engineering]], [[harness-engineering]], [[long-running-agent-state]], [[multi-agent-patterns]], [[skills-classification]] |
+| Sydney Runkle / LangChain: *The Art of Loop Engineering* (2026-06-17) | [[loop-engineering]], [[observability]], [[agent-evaluation]], [[harness-engineering]] |
+| @h100envy: *Loop Engineering: A Technical Roadmap for an Autonomous Loop* (X.com, 2026-06-22) | [[stateless-loop-mechanics]], [[reward-hacking-defense]], [[loop-engineering]], [[context-engineering]], [[agent-security]], [[observability]], [[long-running-agent-state]] |
+| @akshay_pachaar: Karpathy × Loop Engineering 帖 (X.com, 2026-06-23；其引用正文《Loop Engineering Clearly Explained》未入库) | [[loop-engineering]] |
+| Andrew Ng / The Batch #359 (2026-06-26；仅收录 Ng 开篇信 + GLM-5.2 reward hacking 部分) | [[loop-engineering]], [[reward-hacking-defense]], [[feedback-flywheel]], [[agent-first-engineering]] |

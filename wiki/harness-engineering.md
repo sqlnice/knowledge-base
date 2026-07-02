@@ -53,6 +53,8 @@ Beren Millidge（2023，*Scaffolded LLMs as Natural Language Computers*）提出
 - **上下文工程（Context Engineering）**：管理模型何时看到什么
 - **Harness 工程（Harness Engineering）**：包含前两者，plus 完整应用基础设施（工具编排 / 状态持久化 / 错误恢复 / 验证循环 / 安全执行 / 生命周期管理）
 
+2026 年 6 月起，这个层次结构再向外扩展一层：**[[loop-engineering]]（循环工程）**——Harness 是给单个 agent 造运行环境，loop 坐在 harness 之上，"还是那个 harness，但它跑在定时器上、会派生小助手、会自我喂养"（Addy Osmani）。人从 prompt agent 的位置上退出，转而设计替你 prompt agent 的系统。
+
 ### 形式公式（shareAI-lab）
 
 ```
@@ -468,3 +470,6 @@ LangChain 的"Trace 分析 Skill"工作流：
 - [[long-running-agent-state]] — 跨会话状态管理综合指南：feature_list.json + HANDOFF.md + 时间加权记忆 + 三层约束模型
 - [[anatomy-of-agent-harness]] — 12个生产级 Harness 组件、7大架构决策、五框架对比（Claude/OpenAI/LangGraph/CrewAI/AutoGen）、脚手架隐喻、协同进化原则
 - [[externalization-framework]] — 从认知科学视角统一的 Memory/Skills/Protocols/Harness 外化框架（SJTU/CMU arxiv 论文）
+- [[loop-engineering]] — Harness 的楼上一层：定时触发、自我喂养、自动派生 helper 的循环系统（Osmani 五大件 / LangChain 四层栈 / Ng 三时间尺度）
+- [[stateless-loop-mechanics]] — 无状态循环的工程手册：确定性检查、窄上下文构建、隔离、刹车、四种死法
+- [[reward-hacking-defense]] — 验证循环的加固：checker 自身被骗时的三层防御（gate + 跨模型对抗 judge）

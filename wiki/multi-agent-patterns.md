@@ -158,6 +158,8 @@ Anthropic 在官方博客发布的多智能体协调指南，针对需要多个 
 - [[harness-engineering]] — 多 Agent 系统的 Harness 配置层设计
 - [[context-engineering]] — 多 Agent 下的上下文隔离与压缩策略
 - [[claude-code-worktree]] — Worktree 并行开发是 Agent Teams 模式的人工编排版；集成分身对应 Orchestrator-Subagent 的汇聚节点
+- [[loop-engineering]] — Maker/Checker 分离是 loop 共同骨架的核心；`/goal` 即把 Generator-Verifier 应用于停机判定本身
+- [[reward-hacking-defense]] — Generator-Verifier 的加固方案：Verifier 也会被骗，judge 必须跨模型且立场对抗式
 
 ---
 
