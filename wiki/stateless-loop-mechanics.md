@@ -91,6 +91,8 @@ loop 只在存在**独立于 agent 的判决**时才有意义：deterministic + 
 - [[agent-security]] — `--network none` 与提示注入威胁模型
 - [[observability]] — 结构化日志/heartbeat 是 trace 思想在 bash loop 尺度的最小实现
 - [[anatomy-of-agent-harness]] — Ralph Loop（初始化 + 编码 Agent）是同一无状态思想的多会话版本
+- [[ralph-loop]] — 2025-07 的一手前驱：本手册几乎每个要点（无状态迭代、盘上状态、backpressure、调度器心智）都能在 Ralph 找到原型
+- [[designing-agentic-loops]] — YOLO 沙箱三对策与 Step 5 隔离同题；"清晰成功判据 + 试错"的问题选型前置于本手册 Step 0
 
 ---
 

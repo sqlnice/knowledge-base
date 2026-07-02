@@ -59,6 +59,8 @@
 | [[pocock-failure-modes]] | Matt Pocock（i陆三金转述） | AI 编程六大失败模式：设计概念/通用语言/反馈循环/深模块/灰箱思维/智慧区-愚蠢区，每模式一个 skill、一部软件工程经典；grill-me 优于 plan 模式；反对 specs-to-code |
 | [[html-as-output-format]] | Thariq / Anthropic | HTML 取代 Markdown 作为 agent→人输出格式：信息密度、可读性、易分享、双向交互（copy-as-prompt）、一次性定制编辑器；"Stay in the loop"——comprehension debt 的可读性解药 |
 | [[fast-models-slow-developers]] | Sarah Chieng / Cerebras | 1,200 tok/s（20x）时代的工程纪律：快慢模型分层编排、验证/重构基本免费、cherry-picking 诱导品味、实时协作心态、四文件状态系统（agents/plan/progress/verify.md） |
+| [[ralph-loop]] | Geoffrey Huntley（两文合并） | Ralph Wiggum 循环（2025-07，loop engineering 一手前驱）：`while :; do cat PROMPT.md \| claude-code; done`、一圈一件事、确定性栈分配、调度器心智、backpressure 工程学、"reward function is compiling code"、everything-is-a-ralph-loop 心智模型与软件工厂愿景 |
+| [[designing-agentic-loops]] | Simon Willison | 命名之作（2025-09）：agent = tools in a loop、暴力求解器心智、YOLO mode 三风险三对策、shell 优于 MCP、紧作用域凭证（$5 预算案例）、"要试很多变体"适用信号 |
 
 ## 来源索引
 
@@ -106,3 +108,12 @@
 | Thariq Shihipar / Anthropic: *Using Claude Code: The Unreasonable Effectiveness of HTML* (X.com, 2026-05-09) | [[html-as-output-format]], [[loop-engineering]], [[llm-wiki-pattern]] |
 | Sarah Chieng / Cerebras: *Fast Models Need Slow Developers* (AI Engineer 演讲, 2026-05-23) | [[fast-models-slow-developers]], [[loop-engineering]], [[long-running-agent-state]], [[context-engineering]], [[multi-agent-patterns]] |
 | 李是希 / 腾讯云开发者: *自掏腰包一万元，拥抱 AI 这一年，我的工具、实践和思考* (2026-04-10) | [[llm-wiki-pattern]], [[agent-first-engineering]], [[claude-code-worktree]], [[observability]], [[feedback-flywheel]], [[harness-engineering]] |
+| Geoffrey Huntley: *Ralph Wiggum as a "software engineer"* (2025-07-14) | [[ralph-loop]], [[loop-engineering]], [[stateless-loop-mechanics]], [[reward-hacking-defense]], [[anatomy-of-agent-harness]] |
+| Geoffrey Huntley: *everything is a ralph loop* (2026-01-17) | [[ralph-loop]], [[loop-engineering]], [[feedback-flywheel]] |
+| Simon Willison: *Designing agentic loops* (2025-09-30) | [[designing-agentic-loops]], [[loop-engineering]], [[agent-security]], [[tool-design]], [[stateless-loop-mechanics]] |
+| Avi Chawla / Akshay Pachaar (Daily Dose of DS): *Loop Engineering, Clearly Explained!* (2026-06-27) | [[loop-engineering]], [[tool-design]], [[context-engineering]] |
+| swyx / Latent.Space: *[AINews] Loopcraft: The Art of Stacking Loops* (2026-06-12，原链已 404，Wayback 抢救) | [[loop-engineering]] |
+| Walden Yan / Cognition: *Don't Build Multi-Agents* (2025-06-12，"Context Engineering"一词出处) | [[multi-agent-patterns]], [[context-engineering]], [[loop-engineering]] |
+| Anthropic: *How we built our multi-agent research system* (2025-06-13) | [[multi-agent-patterns]], [[tool-design]], [[observability]], [[agent-evaluation]], [[context-engineering]] |
+| Harrison Chase / LangChain: *How and when to build multi-agent systems* (2025-06-16) | [[multi-agent-patterns]], [[context-engineering]], [[observability]] |
+| Harrison Chase / LangChain: *Wiki Memory* (2026-06-30) | [[llm-wiki-pattern]], [[memory-system]] |

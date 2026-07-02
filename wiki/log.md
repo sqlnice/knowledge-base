@@ -693,3 +693,94 @@ URL：https://mp.weixin.qq.com/s?__biz=MzI2NDU4OTExOQ==&mid=2247695194&idx=1&sn=
 - macOS 多 Agent 桌面工具链（AeroSpace/Raycast/Ghostty/tmux 等 + 自研 Cockpit 跨机器仪表盘）→ `wiki/claude-code-worktree.md` 新增章节
 - Cockpit 闲置检测（人侧观测空档）→ `wiki/observability.md` 新增章节
 - 关联更新：`wiki/feedback-flywheel.md`（个人级飞轮链接）
+
+## [2026-07-02] ingest | Ralph Wiggum as a "software engineer" + everything is a ralph loop（Geoffrey Huntley, 2025-07-14 / 2026-01-17）
+
+来源：`raw/ralph-wiggum-software-engineer/README.md`（含 6 图与完整 CURSED prompt 栈）、`raw/everything-is-a-ralph-loop/README.md`（含 4 图）
+URL：https://ghuntley.com/ralph/ ; https://ghuntley.com/loop/
+背景：主动搜索"agent loop 高质量文章"所得（本轮 9 篇均为此目的抓取）
+
+内容概要：
+- Ralph = `while :; do cat PROMPT.md | claude-code; done`；一圈一件事、信任 LLM 排优先级、fix_plan.md+specs 确定性栈分配
+- 主上下文当调度器（搜索几百 subagent 并发、build/test 只许 1 个——back pressure）
+- backpressure 工程学：类型系统/测试/静态分析，"轮子转速 vs 正确性轴"
+- "reward function is compiling code"（reward hacking 最早一线观察）；为未来循环留便条；TODO 列表是耗材
+- 续篇：ralph 升格为"编程 LLM 这台新计算机"的通用心智模型；软件是陶轮上的黏土；Weaving Loom 软件工厂愿景
+
+产出：
+- 新建 `wiki/ralph-loop.md`（含与 2026-06 热潮的谱系对照表）
+- 更新 `wiki/reward-hacking-defense.md`（作弊清单补占位符条目+最早观察）、`wiki/anatomy-of-agent-harness.md`（Ralph Loop 节指向一手文献）、`wiki/stateless-loop-mechanics.md`（关联）
+
+## [2026-07-02] ingest | Designing agentic loops（Simon Willison, 2025-09-30）
+
+来源：`raw/designing-agentic-loops.md`
+URL：https://simonwillison.net/2025/Sep/30/designing-agentic-loops/
+
+内容概要：
+- 命名之作：agent = tools in a loop；coding agent 是暴力求解器
+- YOLO mode 三风险（误删/外泄/跳板）三对策（沙箱/别人的电脑/裸奔——"多数人选 3"）；出站白名单防外泄
+- shell 命令优于 MCP；AGENTS.md 放一行用法示例即可举一反三
+- 紧作用域凭证：staging 环境 + 预算上限（Fly.io $5 案例）
+- 适用信号："要试很多变体" + 自动化测试是放大器
+
+产出：
+- 新建 `wiki/designing-agentic-loops.md`
+- 更新 `wiki/tool-design.md`（shell vs MCP 反方观点）
+
+## [2026-07-02] ingest | Loop Engineering, Clearly Explained!（Avi Chawla / Akshay Pachaar, DDDS, 2026-06-27）
+
+来源：`raw/loop-engineering-clearly-explained/README.md`（含 8 图；即上轮备忘的 Akshay X 正文缺口，本轮补齐）
+URL：https://www.dailydoseofds.com/p/loop-engineering-clearly-explained/
+
+内容概要：
+- 四层包裹模型：prompt ⊂ context ⊂ harness ⊂ loop；"nobody competes on the while statement"
+- 四个断裂点：turn≠job（模型自判完成常错）、context rot→doom loop、循环内工具设计（写幂等+错误消息可行动）、maker/checker
+- 渐进路线：先刹车→先定义 done→保护上下文→审计工具→放 critic，信任后才撒手
+
+产出：
+- 并入 `wiki/loop-engineering.md`（四层模型+四断裂点+渐进路线）
+- 更新 `wiki/tool-design.md`、`wiki/context-engineering.md`（doom loop）
+
+## [2026-07-02] ingest | [AINews] Loopcraft: The Art of Stacking Loops（swyx / Latent.Space, 2026-06-12）
+
+来源：`raw/loopcraft-art-of-stacking-loops/README.md`（含 2 张 loop 栈层级图；原链在 latent.space 已 404，抓自 Wayback 2026-06-25 快照，付费墙截断了例行 Reddit recap）
+URL：https://www.latent.space/p/ainews-loopcraft-the-art-of-stacking
+
+内容概要：
+- Salty Lesson（对应 Bitter Lesson）："Don't fix things yourself... focus on systems that scale with more agents"
+- DOWN a loop（可靠性）vs UP a loop（杠杆）；"下个世纪的整场游戏就是尽可能有效地堆叠循环"
+- Karpathy Autoresearch 原始引文（"remove yourself as the bottleneck"出处）
+
+产出：
+- 并入 `wiki/loop-engineering.md`（Salty Lesson、UP/DOWN、概念史谱系一节）
+
+## [2026-07-02] ingest | Multi-agent 论战三篇（Cognition / Anthropic / LangChain, 2025-06 同周）
+
+来源：
+- `raw/dont-build-multi-agents/README.md`（Walden Yan, 2025-06-12，含 5 图；"Context Engineering"一词出处）
+- `raw/how-we-built-multi-agent-research-system/README.md`（Anthropic, 2025-06-13, 含 3 图）
+- `raw/how-and-when-to-build-multi-agent-systems/README.md`（Harrison Chase, 2025-06-16, 含 3 图）
+
+内容概要：
+- 反方两原则：share full traces / actions carry implicit decisions；单线程线性 agent + 压缩模型
+- 正方数据：Opus lead+Sonnet subs 好 90.2%；token 用量解释 80% 方差；multi-agent ≈ 15× chat token；八条 prompt 原则；tool-testing agent 使任务时间降 40%；subagent 产出直写文件系统防传话
+- 调和判据：context engineering 是共同前提；读并行易、写并行难（Anthropic 写作由单 agent 一次完成）
+
+产出：
+- `wiki/multi-agent-patterns.md` 新增"2025-06 论战"章节（反方/正方/调和/对五模式的修正意义）
+- `wiki/context-engineering.md`（术语出处修正：Cognition 先于 Tobi Lütke 出圈）
+- `wiki/tool-design.md`（tool-testing agent 40% 实证）
+
+## [2026-07-02] ingest | Wiki Memory（Harrison Chase / LangChain, 2026-06-30）
+
+来源：`raw/wiki-memory.md`
+URL：https://www.langchain.com/blog/wiki-memory
+
+内容概要：
+- 把"agent 把原始数据变成紧凑持久 agent 可读知识层"命名为 wiki memory；与 RAG 的区别是预计算综合
+- 谱系：DeepWiki → Karpathy LLM Wiki → AutoWiki；与 LangMem/Letta/Mem0/Zep 相邻但基底是文件
+- 四个开放问题的收敛答案：raw=agent 能读的一切、格式=文件、压缩=agent、维护=agent
+- 适用边界：持久领域知识（非会话状态/偏好/高频日志）
+
+产出：
+- 并入 `wiki/llm-wiki-pattern.md`（业界印证章节——本知识库自身模式的第三方命名与背书）

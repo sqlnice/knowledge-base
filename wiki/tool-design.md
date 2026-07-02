@@ -158,6 +158,21 @@ Try: search_logs(date="2025-09-11", query="payment_error")
 
 ---
 
+## 循环内工具设计（Loop 场景的附加要求）
+
+工具被放进自主循环后，出现两条单次调用场景没有的硬要求（Daily Dose of DS, 2026-06）：
+
+1. **写操作必须幂等（safe to repeat）**——循环会重试失败步骤；重试一次 "create customer" 就是重复记录 + 双重扣费。所有 mutation 类工具要能安全重放
+2. **错误消息是下一轮的输入**——上文"错误响应设计"在循环里被放大：模糊的错误浪费一整轮，精确可行动的错误当轮修好 bug
+
+配套实证与反方观点：
+
+- **Anthropic tool-testing agent**（2025-06）：给 agent 一个有缺陷的 MCP 工具，让它反复试用并重写工具描述——后续 agent 任务完成时间**下降 40%**。"Claude 4 是出色的 prompt 工程师"应用于工具人体工学
+- **Anthropic 工具选择启发式**：先检视所有可用工具、匹配用户意图、宽泛探索用 web、优先专用工具——"如果人类工程师说不准哪个工具合适，agent 也说不准"
+- **Willison 的反方**（[[designing-agentic-loops]]）：循环场景下 **shell 命令常优于 MCP**——agent 极擅长跑 shell，AGENTS.md 放一行用法示例即可举一反三；循环的自纠错能力降低了对精致工具接口的依赖。工具减法哲学的另一种实现路径
+
+---
+
 ## 关联主题
 
 - [[agent-architecture]] — 工具是 Agent 系统的基础构建块
@@ -166,3 +181,5 @@ Try: search_logs(date="2025-09-11", query="payment_error")
 - [[harness-engineering]] — MCP Server 工具设计是 Harness 六大配置面之一；工具描述优化与 Harness 系统提示配置高度重叠
 - [[llm-wiki-pattern]] — qmd 等 CLI 工具使 LLM 在 wiki 上的操作更高效，体现工具设计原则
 - [[mcp]] — MCP Server 是工具设计原则的主要承载形式
+- [[loop-engineering]] — 循环内工具的幂等与错误消息要求；工具是 loop 五大件的接入层
+- [[designing-agentic-loops]] — shell 优先于 MCP 的反方论证与 AGENTS.md 示例法

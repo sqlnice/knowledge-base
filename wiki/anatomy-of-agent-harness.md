@@ -173,7 +173,7 @@ Martin Fowler 框架：**guides**（前馈，指导行动前）vs **sensors**（
 
 ## Ralph Loop（长运行任务模式）
 
-用于跨多个上下文窗口的超长任务。详见 [[long-running-agent-state]]。
+用于跨多个上下文窗口的超长任务。详见 [[long-running-agent-state]]；一手原始文献（Geoffrey Huntley 2025-07 的 bash 循环原型、backpressure 工程学与完整 prompt 栈）已入库，见 [[ralph-loop]]。
 
 两阶段设计：
 - **初始化 Agent**：设置环境（init script + progress file + feature list + 初始 git commit）

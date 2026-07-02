@@ -86,6 +86,19 @@ LLM Wiki 的不同：新来源摄入时，LLM 读取、提炼、整合进已有 
 
 ---
 
+## 业界印证：Wiki Memory（Harrison Chase 命名，2026-06-30）
+
+LangChain CEO Harrison Chase 在《Wiki Memory》中把本模式确立为 agent 记忆的新兴标准形态：**"use an agent to turn raw source data into a compact, persistent, agent-readable knowledge layer"**——用 agent 把原始数据变成紧凑、持久、agent 可读的知识层。
+
+- **与 RAG 的本质区别**（与本页"核心洞察"一致）：RAG 在查询时检索原始 chunk；wiki **预计算并持续维护更高层的综合**，agent 不必每次重新发现结构
+- **wiki 的定义**：agent 维护的数据结构，以 agent 友好的方式表示源知识。关键不在于长得像维基百科，而在于 **persistent, structured, inspectable, updated over time**
+- **产品谱系**：DeepWiki（Cognition，代码库 AI 文档，最早案例）→ Karpathy 的 "LLM Wiki"（一般化到任意源文件，即本页主体模式）→ AutoWiki（Factory）；与 LangMem/Letta/Mem0/Zep 等记忆系统相邻，但 wiki memory 的独特之处是**用最简单的基底：文件**（inspectable、editable、versionable、agent 易读写）
+- **四个开放问题的收敛答案**：raw data 是什么 → agent 能读到的任何东西；压缩格式 → **文件**；怎么压缩 → **agent**；怎么维护 → **agent**
+- **适用边界**：最适合**持久领域知识**，不适合短期对话状态、用户偏好、高频事件日志——"for many domains, wiki memory may be the simplest useful long-term memory pattern we have"
+- 动机案例："clone their brain"——研究员离职后，通过其实验、笔记、行为近似保留其头脑中的知识
+
+对本知识库的直接意义：这是对本页模式（也即本仓库自身架构）的第三方命名与背书，且把它接入了 agent memory 的更大谱系（参见 [[memory-system]]）。
+
 ## 推荐工具链
 
 - **Obsidian**：浏览 wiki 的 IDE（图谱视图、Dataview、Marp 插件）
@@ -123,8 +136,11 @@ LLM Wiki 的不同：新来源摄入时，LLM 读取、提炼、整合进已有 
 
 ---
 
-## 来源（案例部分）
+## 来源（案例与印证部分）
 
 - 李是希 / 腾讯云开发者: *自掏腰包一万元，拥抱 AI 这一年，我的工具、实践和思考* (2026-04-10)  
   https://mp.weixin.qq.com/s?__biz=MzI2NDU4OTExOQ==&mid=2247695194&idx=1&sn=030591ea76020210c5f06692fb30243f  
   原始抓取：`raw/拥抱 AI 这一年：我的工具、实践和思考.md`
+- Harrison Chase / LangChain: *Wiki Memory* (2026-06-30)  
+  https://www.langchain.com/blog/wiki-memory  
+  原始抓取：`raw/wiki-memory.md`
