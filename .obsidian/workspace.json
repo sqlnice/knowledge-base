@@ -8,33 +8,20 @@
         "type": "tabs",
         "children": [
           {
-            "id": "4fdc1e46b7ceeac5",
-            "type": "leaf",
-            "pinned": true,
-            "state": {
-              "type": "graph",
-              "state": {},
-              "pinned": true,
-              "icon": "lucide-git-fork",
-              "title": "关系图谱"
-            }
-          },
-          {
             "id": "ffac9534117c9146",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
                 "file": "CLAUDE.md",
-                "mode": "source",
+                "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
               "title": "CLAUDE"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -218,13 +205,19 @@
   },
   "active": "ffac9534117c9146",
   "lastOpenFiles": [
+    "raw/A New Generation Studies AI, Apple's Recipe for On-Device Models, GLM5.2 Tackles Open-Ended Problems.md",
+    "raw/The Art of Loop Engineering.md",
+    "raw/Loop Engineering.md",
+    "raw/Loop Engineering..md",
+    "raw/Loop Engineering A Technical Roadmap for an Autonomous Loop.md",
+    "raw/X 上的 Akshay 🚀：“Andrej Karpathy\"Remove yourself as the bottleneck. Maximize your leverage. Put in very few tokens, and a huge amount of stuff happens on your behalf.\"loop engineering is the exact thing that gets you there.in a hand-run session y.md",
+    "CLAUDE.md",
     "raw/快模型需要慢开发者：超高速 AI coding 时代的工程纪律.md",
     "raw/Using Claude Code The Unreasonable Effectiveness of HTML.md",
     "raw/微博正文.md",
     "outputs/harness-在EFC项目中的实践-2026-04-09.md",
     "outputs/harness-在前端项目中的增强应用-2026-04-08.md",
     "raw/claude-code-session-management-1m-context/README.md",
-    "CLAUDE.md",
     "wiki/log.md",
     "raw/claude-code-session-management-1m-context/image_10.jpg",
     "raw/claude-code-session-management-1m-context/image_9.jpg",
@@ -250,12 +243,6 @@
     "raw/用 Claude Code 将三万行 Go 项目移植到 Rust：Agent Team 实践与 Harness 效率优化.md",
     "raw/Externalization in LLM Agents A Unified Review of Memory, Skills, Protocols and Harness Engineering.md",
     "raw/learn-claude-codeREADME.md at main.md",
-    "raw/为什么你的\"AI 优先\"战略可能大错特错？.md",
-    "raw/Why Your “AI-First” Strategy Is Probably Wrong.md",
-    "raw/The Anatomy of an Agent Harness.md",
-    "wiki/harness-frontend-patterns.md",
-    "wiki/long-running-agent-state.md",
-    "harness-frontend-patterns.md",
     "raw/yoyo-harness-introspection",
     "Users/sqlnice/Downloads/Bocloud/EFC",
     "Users/sqlnice/Downloads/Bocloud",
